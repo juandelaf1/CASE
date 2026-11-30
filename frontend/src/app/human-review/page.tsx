@@ -205,17 +205,17 @@ export default function HumanReviewPage() {
                     <Badge tone="teal">{(Number(d.confidence || 0) * 100).toFixed(0)}%</Badge>
                   </div>
                   <div className="grid gap-3 sm:grid-cols-2 text-sm">
-                    <div><div className="text-xs uppercase text-text-muted">Decision ID</div><div className="case-mono text-xs mt-1 break-all">{d.decision_id}</div></div>
-                    <div><div className="text-xs uppercase text-text-muted">Case ID</div><div className="case-mono text-xs mt-1 break-all">{d.case_id}</div></div>
+                    <div><div className="text-xs uppercase text-text-muted">{t.common.decisionId}</div><div className="case-mono text-xs mt-1 break-all">{d.decision_id}</div></div>
+                    <div><div className="text-xs uppercase text-text-muted">{t.cases.caseIdLabel}</div><div className="case-mono text-xs mt-1 break-all">{d.case_id}</div></div>
                   </div>
-                  <div><div className="text-xs uppercase text-text-muted mb-1">Reason</div><p className="text-sm">{d.reason}</p></div>
+                  <div><div className="text-xs uppercase text-text-muted mb-1">{t.common.reason}</div><p className="text-sm">{d.reason}</p></div>
                   {d.evidence_summary && <div><div className="text-xs uppercase text-text-muted mb-1">{t.common.evidenceSummary}</div><p className="text-sm text-text-muted">{d.evidence_summary}</p></div>}
-                  {d.reliability && <div><div className="text-xs uppercase text-text-muted mb-1">Reliability</div><pre className="text-xs bg-[#111a27] border border-border rounded-lg p-3 overflow-auto">{JSON.stringify(d.reliability, null, 2)}</pre></div>}
+                  {d.reliability && <div><div className="text-xs uppercase text-text-muted mb-1">{t.common.reliability}</div><pre className="text-xs bg-[#111a27] border border-border rounded-lg p-3 overflow-auto">{JSON.stringify(d.reliability, null, 2)}</pre></div>}
 
                   <div className="border-t border-border pt-4 space-y-3">
                     <div className="grid gap-3 sm:grid-cols-2">
                       <Field label={t.common.actor} htmlFor="hitl-actor"><input id="hitl-actor" className={inputClass} value={actor} onChange={e => setActor(e.target.value)} /></Field>
-                      <Field label="Justification"><input className={inputClass} value={justification} onChange={e => setJustification(e.target.value)} placeholder="Motivo de la acción" /></Field>
+                      <Field label="Justification"><input className={inputClass} value={justification} onChange={e => setJustification(e.target.value)} placeholder={t.common.justification} /></Field>
                     </div>
                     <Err e={actionError} onRefresh={() => { detail.refetch(); pending.refetch(); }} />
                     <div className="flex flex-wrap gap-2">

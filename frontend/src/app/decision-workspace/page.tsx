@@ -83,7 +83,7 @@ export default function DecisionWorkspacePage() {
               </div>
               <div>
                 <label className={labelClass} htmlFor="dw-report">{t.workspace.reportText}</label>
-                <textarea id="dw-report" className={inputClass + " min-h-36"} {...register("report_text")} placeholder="Describe el caso operativo..." />
+                <textarea id="dw-report" className={inputClass + " min-h-36"} {...register("report_text")} placeholder={t.workspace.reportPlaceholder} />
                 {errors.report_text && <p className="mt-1 text-xs text-critical">{errors.report_text.message}</p>}
               </div>
 

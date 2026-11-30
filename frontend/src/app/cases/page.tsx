@@ -28,8 +28,8 @@ export default function CasesPage() {
         </CardContent></Card>
       <Card><CardHeader><CardTitle>{t.cases.detail}</CardTitle></CardHeader><CardContent>
         {!selected ? <div className="text-sm text-text-muted">{t.common.noData}</div> : <div className="space-y-3 text-sm">
-          <div><div className="text-xs uppercase text-text-muted">Decision ID</div><div className="case-mono text-xs break-all">{selected.decision_id}</div></div>
-          <div><div className="text-xs uppercase text-text-muted">Case ID</div><div className="case-mono text-xs break-all">{selected.case_id}</div></div>
+          <div><div className="text-xs uppercase text-text-muted">{t.common.decisionId}</div><div className="case-mono text-xs break-all">{selected.decision_id}</div></div>
+          <div><div className="text-xs uppercase text-text-muted">{t.cases.caseIdLabel}</div><div className="case-mono text-xs break-all">{selected.case_id}</div></div>
           <div><div className="text-xs uppercase text-text-muted">{t.common.reason}</div><p>{selected.reason}</p></div>
           <div className="flex gap-2"><Link href={`/audit?case_id=${encodeURIComponent(selected.case_id)}`} className="text-teal text-sm hover:underline">{t.cases.openAudit}</Link></div>
           <pre className="text-xs bg-[#111a27] border border-border rounded-lg p-3 overflow-auto">{JSON.stringify(selected, null, 2)}</pre>

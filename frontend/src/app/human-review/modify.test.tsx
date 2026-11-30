@@ -32,6 +32,6 @@ describe("HumanReview modify", () => {
     await screen.findByRole("button", { name: /Modify|Modificar/i });
     await user.click(screen.getByRole("button", { name: /Modify|Modificar/i }));
     await waitFor(() => expect(screen.getByText(/Original vs modification|Original vs modificación/i)).toBeInTheDocument());
-    expect(screen.getAllByText(/Reason/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Reason|Motivo/i).length).toBeGreaterThan(0);
   });
 });
