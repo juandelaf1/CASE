@@ -10,15 +10,15 @@ export const navGroups: NavGroup[] = [
     { href: "/human-review", label: "Human Review", icon: ShieldCheck, available: true },
   ]},
   { title: "Investigate", items: [
-    { href: "/cases", label: "Cases", icon: FolderOpen, available: false, note: "Phase 2" },
-    { href: "/audit", label: "Audit Trail", icon: ScrollText, available: false, note: "Phase 2" },
+    { href: "/cases", label: "Cases", icon: FolderOpen, available: true },
+    { href: "/audit", label: "Audit Trail", icon: ScrollText, available: true },
   ]},
   { title: "Intelligence", items: [
-    { href: "/domains", label: "Domain Intelligence", icon: Globe, available: false, note: "Phase 2" },
-    { href: "/seismic", label: "Seismic Intelligence", icon: Radar, available: false, note: "Phase 2" },
+    { href: "/domains", label: "Domain Intelligence", icon: Globe, available: true },
+    { href: "/seismic", label: "Seismic Intelligence", icon: Radar, available: true },
   ]},
   { title: "System", items: [
-    { href: "/reliability", label: "Reliability & Providers", icon: Activity, available: false, note: "Phase 2" },
-    { href: "/settings", label: "Settings", icon: Settings, available: false, note: "Phase 2" },
+    { href: "/reliability", label: "Reliability & Providers", icon: Activity, available: true },
+    { href: "/settings", label: "Settings", icon: Settings, available: true },
   ]},
 ];

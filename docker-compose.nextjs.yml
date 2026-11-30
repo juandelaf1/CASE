@@ -1,0 +1,25 @@
+services:
+  api:
+    build: .
+    environment:
+      RUN_MODE: api
+      PORT: 8000
+      CASE_DB_PATH: /app/data/case_audit.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - case_data:/app/data
+
+  frontend:
+    build:
+      context: ./frontend
+    environment:
+      CASE_API_BASE_URL: http://api:8000
+      # CASE_API_KEY: set in your local env/secrets manager; do not commit
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  case_data:

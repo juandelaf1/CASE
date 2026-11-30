@@ -8,6 +8,7 @@ import { apiGet, apiPost } from "@/lib/api/client";
 import { Card, CardHeader, CardTitle, CardContent, Badge, Button, inputClass, labelClass } from "@/components/ui/primitives";
 import { AlertCircle, CheckCircle2, Loader2, Plus, Trash2 } from "lucide-react";
 import type { DomainsResponse, TriageDecisionResponse } from "@/types/case";
+import { useI18n } from "@/i18n/provider";
 
 const evidenceSchema = z.object({
   id: z.string().min(1, "ID requerido"),
@@ -30,6 +31,7 @@ type FormValues = z.infer<typeof schema>;
 function toneForLifecycle(l: string) { if (l==="approved"||l==="AUTO_APPROVED") return "ok"; if (l.includes("review")||l.includes("pending")||l==="escalated") return "warn"; if (l==="rejected") return "crit"; return "teal"; }
 
 export default function DecisionWorkspacePage() {
+  const { t } = useI18n();
   const [result, setResult] = useState<TriageDecisionResponse | null>(null);
   const [submitError, setSubmitError] = useState<any>(null);
   const domains = useQuery({ queryKey:["domains"], queryFn: () => apiGet<DomainsResponse>("/api/case/domains") });
@@ -51,44 +53,44 @@ export default function DecisionWorkspacePage() {
   return (
     <div className="space-y-6">
       <div>
-        <div className="text-xs uppercase tracking-[0.18em] text-teal">Operate</div>
-        <h1 className="mt-2 text-2xl font-semibold">Decision Workspace</h1>
-        <p className="mt-1 text-sm text-text-muted">Evaluación real mediante <span className="case-mono">/api/v1/triage</span>. El LLM propone; CASE valida y gobierna.</p>
+        <div className="text-xs uppercase tracking-[0.18em] text-teal">{t.nav.operate}</div>
+        <h1 className="mt-2 text-2xl font-semibold">{t.workspace.title}</h1>
+        <p className="mt-1 text-sm text-text-muted">{t.workspace.subtitle}</p>
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
         <Card>
-          <CardHeader><CardTitle>Entrada del caso</CardTitle></CardHeader>
+          <CardHeader><CardTitle>{t.workspace.caseInput}</CardTitle></CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
-                <div><label className={labelClass}>Case ID (opcional)</label><input className={inputClass} {...register("case_id")} placeholder="case-001" /></div>
-                <div><label className={labelClass}>External reference (opcional)</label><input className={inputClass} {...register("external_reference")} placeholder="ticket/ref" /></div>
+                <div><label className={labelClass} htmlFor="dw-caseId">{t.workspace.caseId}</label><input id="dw-caseId" className={inputClass} {...register("case_id")} placeholder="case-001" /></div>
+                <div><label className={labelClass} htmlFor="dw-externalRef">{t.workspace.externalRef}</label><input id="dw-externalRef" className={inputClass} {...register("external_reference")} placeholder="ticket/ref" /></div>
               </div>
               <div>
-                <label className={labelClass}>Domain *</label>
-                <select className={inputClass} {...register("domain")}>
-                  <option value="">Seleccionar dominio...</option>
+                <label className={labelClass} htmlFor="dw-domain">{t.workspace.domain}</label>
+                <select id="dw-domain" className={inputClass} {...register("domain")}>
+                  <option value="">{t.workspace.selectDomain}</option>
                   {(domains.data?.domains || []).map(d => <option key={d} value={d}>{d}</option>)}
                 </select>
                 {errors.domain && <p className="mt-1 text-xs text-critical">{errors.domain.message}</p>}
               </div>
               <div>
-                <label className={labelClass}>Urgency *</label>
-                <select className={inputClass} {...register("urgency")}>
+                <label className={labelClass} htmlFor="dw-urgency">{t.workspace.urgency}</label>
+                <select id="dw-urgency" className={inputClass} {...register("urgency")}>
                   {["LOW","MEDIUM","HIGH","CRITICAL"].map(u => <option key={u} value={u}>{u}</option>)}
                 </select>
               </div>
               <div>
-                <label className={labelClass}>Report text *</label>
-                <textarea className={inputClass + " min-h-36"} {...register("report_text")} placeholder="Describe el caso operativo..." />
+                <label className={labelClass} htmlFor="dw-report">{t.workspace.reportText}</label>
+                <textarea id="dw-report" className={inputClass + " min-h-36"} {...register("report_text")} placeholder="Describe el caso operativo..." />
                 {errors.report_text && <p className="mt-1 text-xs text-critical">{errors.report_text.message}</p>}
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className={labelClass + " mb-0"}>Evidence</label>
-                  <Button type="button" variant="secondary" onClick={() => append({ id: `ev-${fields.length+1}`, type: "text", content: "", source: "", confidence: 0.8, extracted_at: new Date().toISOString() })}><Plus className="h-4 w-4"/>Agregar</Button>
+                  <label className={labelClass + " mb-0"}>{t.workspace.evidence}</label>
+                  <Button type="button" variant="secondary" onClick={() => append({ id: `ev-${fields.length+1}`, type: "text", content: "", source: "", confidence: 0.8, extracted_at: new Date().toISOString() })}><Plus className="h-4 w-4"/>{t.workspace.add}</Button>
                 </div>
                 <div className="space-y-3">
                   {fields.map((f, i) => (
@@ -110,7 +112,7 @@ export default function DecisionWorkspacePage() {
               {submitError && <div className="rounded-lg border border-critical/30 bg-critical-soft p-3 text-sm text-critical flex gap-2"><AlertCircle className="h-4 w-4 mt-0.5"/><div><div className="font-medium">{submitError.code || "Error"}</div><div>{submitError.message}</div></div></div>}
 
               <div className="flex gap-3">
-                <Button type="submit" disabled={isSubmitting}>{isSubmitting ? <><Loader2 className="h-4 w-4 animate-spin"/>Evaluando...</> : "Evaluar caso"}</Button>
+                <Button type="submit" disabled={isSubmitting}>{isSubmitting ? <span className="inline-flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin"/>{t.workspace.evaluating}</span> : t.workspace.evaluate}</Button>
               </div>
             </form>
           </CardContent>
@@ -118,31 +120,31 @@ export default function DecisionWorkspacePage() {
 
         <div className="space-y-4">
           <Card>
-            <CardHeader><CardTitle>Resultado gobernado</CardTitle></CardHeader>
+            <CardHeader><CardTitle>{t.workspace.result}</CardTitle></CardHeader>
             <CardContent>
-              {!result && !submitError && <div className="text-sm text-text-muted">Envía un caso para ver la decisión validada por CASE.</div>}
+              {!result && !submitError && <div className="text-sm text-text-muted">{t.workspace.empty}</div>}
               {result && (
                 <div className="space-y-4">
                   <div className="flex flex-wrap gap-2">
-                    <Badge tone={result.action === "approve" ? "ok" : result.action === "reject" ? "crit" : "warn"}>Action: {result.action}</Badge>
-                    <Badge tone="default">Urgency: {result.urgency}</Badge>
-                    <Badge tone={toneForLifecycle(result.lifecycle) as any}>Lifecycle: {result.lifecycle}</Badge>
-                    <Badge tone="teal">Confidence: {(result.confidence*100).toFixed(0)}%</Badge>
+                    <Badge tone={result.action === "approve" ? "ok" : result.action === "reject" ? "crit" : "warn"}>{t.common.action}: {result.action}</Badge>
+                    <Badge tone="default">{t.common.urgency}: {result.urgency}</Badge>
+                    <Badge tone={toneForLifecycle(result.lifecycle) as any}>{t.common.lifecycle}: {result.lifecycle}</Badge>
+                    <Badge tone="teal">{t.common.confidence}: {(result.confidence*100).toFixed(0)}%</Badge>
                   </div>
                   <div className="grid gap-3 sm:grid-cols-2 text-sm">
                     <div><div className="text-text-muted text-xs uppercase">Decision ID</div><div className="case-mono text-xs mt-1">{result.decision_id}</div></div>
                     <div><div className="text-text-muted text-xs uppercase">Case ID</div><div className="case-mono text-xs mt-1">{result.case_id}</div></div>
-                    <div><div className="text-text-muted text-xs uppercase">Processing</div><div className="mt-1">{result.processing_time_ms.toFixed(0)} ms</div></div>
+                    <div><div className="text-text-muted text-xs uppercase">{t.workspace.processing}</div><div className="mt-1">{result.processing_time_ms.toFixed(0)} ms</div></div>
                     <div><div className="text-text-muted text-xs uppercase">Domain</div><div className="mt-1">{result.domain}</div></div>
                   </div>
                   <div><div className="text-text-muted text-xs uppercase mb-1">Reason</div><p className="text-sm text-text">{result.reason}</p></div>
-                  {result.summary && <div><div className="text-text-muted text-xs uppercase mb-1">Summary</div><p className="text-sm text-text">{result.summary}</p></div>}
-                  {result.evidence_summary && <div><div className="text-text-muted text-xs uppercase mb-1">Evidence summary</div><p className="text-sm text-text-muted">{result.evidence_summary}</p></div>}
+                  {result.summary && <div><div className="text-text-muted text-xs uppercase mb-1">{t.workspace.summary}</div><p className="text-sm text-text">{result.summary}</p></div>}
+                  {result.evidence_summary && <div><div className="text-text-muted text-xs uppercase mb-1">{t.common.evidenceSummary}</div><p className="text-sm text-text-muted">{result.evidence_summary}</p></div>}
                   {Array.isArray(result.decision_factors) && result.decision_factors.length > 0 && (
-                    <div><div className="text-text-muted text-xs uppercase mb-1">Decision factors</div><ul className="list-disc pl-5 text-sm text-text-muted space-y-1">{result.decision_factors.map((f,i)=><li key={i}>{f}</li>)}</ul></div>
+                    <div><div className="text-text-muted text-xs uppercase mb-1">{t.workspace.decisionFactors}</div><ul className="list-disc pl-5 text-sm text-text-muted space-y-1">{result.decision_factors.map((f,i)=><li key={i}>{f}</li>)}</ul></div>
                   )}
-                  {result.provider_info && <div><div className="text-text-muted text-xs uppercase mb-1">Provider info</div><pre className="text-xs bg-[#111a27] border border-border rounded-lg p-3 overflow-auto">{JSON.stringify(result.provider_info, null, 2)}</pre></div>}
-                  <div className="rounded-lg border border-teal/20 bg-teal-soft p-3 text-xs text-text-muted flex gap-2"><CheckCircle2 className="h-4 w-4 text-teal mt-0.5"/>Resultado devuelto por CASE. El frontend no recalcula la decisión.</div>
+                  {result.provider_info && <div><div className="text-text-muted text-xs uppercase mb-1">{t.workspace.providerInfo}</div><pre className="text-xs bg-[#111a27] border border-border rounded-lg p-3 overflow-auto">{JSON.stringify(result.provider_info, null, 2)}</pre></div>}
+                  <div className="rounded-lg border border-teal/20 bg-teal-soft p-3 text-xs text-text-muted flex gap-2"><CheckCircle2 className="h-4 w-4 text-teal mt-0.5"/>{t.workspace.governed}</div>
                 </div>
               )}
             </CardContent>

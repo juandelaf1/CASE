@@ -1,5 +1,12 @@
 # CASE Agent Context
 
+
+## Frontend migration status (2026-11-30)
+- Next.js frontend scaffolded in `frontend/` (App Router, TS, Tailwind, TanStack Query, RHF, Zod, i18n ES/EN base).
+- Explicit BFF route handlers under `frontend/src/app/api/case/*`; server-only `CASE_API_BASE_URL`/`CASE_API_KEY`; no generic proxy.
+- Implemented real-data screens: Overview, Decision Workspace (`/api/v1/triage`), Human Review (HITL incl. modify), Cases, Audit, Domains, Seismic, Reliability/Providers, Settings.
+- Streamlit remains operational until parity, tests, security/access controls, Docker validation, and docs are complete. See `docs/NEXTJS_PARITY_MATRIX.md` and `docs/FRONTEND_SECURITY.md`.
+
 READ THIS FILE BEFORE MODIFYING CASE.
 
 > Last verified: 2026-11-27 (Control Room UI, observability, validation funnel, docs drift review). Verify again before major changes.

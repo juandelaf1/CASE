@@ -1,0 +1,7 @@
+node_modules
+.next
+.git
+screenshots
+e2e
+*.log
+.env*

@@ -4,6 +4,7 @@ import { apiGet } from "@/lib/api/client";
 import { Card, CardHeader, CardTitle, CardContent, Badge } from "@/components/ui/primitives";
 import { Activity, Database, Layers, Cpu, FolderOpen, ShieldAlert, AlertCircle } from "lucide-react";
 import type { HealthResponse, DomainsResponse, ProvidersResponse, CasesResponse, PendingResponse } from "@/types/case";
+import { useI18n } from "@/i18n/provider";
 
 function Stat({ label, value, sub, icon: Icon, tone }: { label: string; value: string | number; sub?: string; icon: any; tone?: "default"|"teal"|"warn"|"crit"|"ok" }) {
   const toneClass = tone === "ok" ? "text-success" : tone === "warn" ? "text-warning" : tone === "crit" ? "text-critical" : "text-teal";
@@ -26,6 +27,7 @@ function ErrorBox({ message }: { message: string }) {
 }
 
 export default function OverviewPage() {
+  const { t } = useI18n();
   const health = useQuery({ queryKey: ["health"], queryFn: () => apiGet<HealthResponse>("/api/case/health") });
   const domains = useQuery({ queryKey: ["domains"], queryFn: () => apiGet<DomainsResponse>("/api/case/domains") });
   const providers = useQuery({ queryKey: ["providers"], queryFn: () => apiGet<ProvidersResponse>("/api/case/providers") });
@@ -38,28 +40,28 @@ export default function OverviewPage() {
   return (
     <div className="space-y-6">
       <div>
-        <div className="text-xs uppercase tracking-[0.18em] text-teal">Operate</div>
-        <h1 className="mt-2 text-2xl font-semibold text-text">Overview</h1>
-        <p className="mt-1 text-sm text-text-muted">Estado real del sistema CASE, dominios, providers, casos y revisiones pendientes.</p>
+        <div className="text-xs uppercase tracking-[0.18em] text-teal">{t.nav.operate}</div>
+        <h1 className="mt-2 text-2xl font-semibold text-text">{t.overview.title}</h1>
+        <p className="mt-1 text-sm text-text-muted">{t.overview.subtitle}</p>
       </div>
 
-      {err && <ErrorBox message={err.message || "No se pudo cargar el estado del sistema."} />}
+      {err && <ErrorBox message={err.message || t.common.loadError} />}
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat label="API Status" value={health.data?.status ?? (health.isLoading ? "…" : "No disponible")} sub={health.data ? `v${health.data.version}` : undefined}
+        <Stat label={t.overview.apiStatus} value={health.data?.status ?? (health.isLoading ? "…" : t.common.unavailable)} sub={health.data ? `v${health.data.version}` : undefined}
           icon={Activity} tone={health.data?.status === "ok" ? "ok" : health.data ? "warn" : "default"} />
-        <Stat label="Database" value={health.data?.database ?? (health.isLoading ? "…" : "No disponible")} sub={health.data?.db_path ? "SQLite" : undefined}
+        <Stat label={t.overview.database} value={health.data?.database ?? (health.isLoading ? "…" : t.common.unavailable)} sub={health.data?.db_path ? "SQLite" : undefined}
           icon={Database} tone={health.data?.database === "ok" ? "ok" : health.data ? "warn" : "default"} />
-        <Stat label="Domains" value={health.data?.domain_count ?? domains.data?.domains?.length ?? (loading ? "…" : "N/A")} sub="Registrados en CASE" icon={Layers} tone="teal" />
-        <Stat label="Active Provider" value={health.data?.active_provider ?? (loading ? "…" : "N/A")} sub={providers.data ? `${providers.data.providers.length} providers disponibles` : undefined} icon={Cpu} tone="teal" />
+        <Stat label={t.overview.domains} value={health.data?.domain_count ?? domains.data?.domains?.length ?? (loading ? "…" : "N/A")} sub={t.overview.domainsRegistered} icon={Layers} tone="teal" />
+        <Stat label={t.overview.activeProvider} value={health.data?.active_provider ?? (loading ? "…" : "N/A")} sub={providers.data ? `${providers.data.providers.length} providers disponibles` : undefined} icon={Cpu} tone="teal" />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat label="Total Cases" value={cases.data?.total ?? (cases.isLoading ? "…" : "No disponible")} sub="Devuelto por /api/v1/cases" icon={FolderOpen} />
-        <Stat label="HITL Pending" value={pending.data?.count ?? (pending.isLoading ? "…" : "No disponible")} sub="Devuelto por /api/v1/hitl/pending" icon={ShieldAlert}
+        <Stat label={t.overview.totalCases} value={cases.data?.total ?? (cases.isLoading ? "…" : t.common.unavailable)} sub="API /api/v1/cases" icon={FolderOpen} />
+        <Stat label={t.overview.hitlPending} value={pending.data?.count ?? (pending.isLoading ? "…" : t.common.unavailable)} sub="API /api/v1/hitl/pending" icon={ShieldAlert}
           tone={(pending.data?.count ?? 0) > 0 ? "warn" : "ok"} />
-        <Card className="sm:col-span-2"><CardHeader><CardTitle>Providers disponibles</CardTitle></CardHeader><CardContent>
-          {providers.isLoading ? <div className="text-sm text-text-muted">Cargando...</div> :
+        <Card className="sm:col-span-2"><CardHeader><CardTitle>{t.overview.providers}</CardTitle></CardHeader><CardContent>
+          {providers.isLoading ? <div className="text-sm text-text-muted">{t.common.loading}</div> :
            providers.data?.providers?.length ? <div className="flex flex-wrap gap-2">{providers.data.providers.map(p => (
              <Badge key={p.name} tone={p.name === providers.data.active_provider ? "teal" : "default"}>
                {p.name}{p.is_mock ? " · mock" : ""} <span className="ml-1 opacity-70">{p.model}</span>
@@ -69,19 +71,19 @@ export default function OverviewPage() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Card><CardHeader><CardTitle>Dominios registrados</CardTitle></CardHeader><CardContent>
-          {domains.isLoading ? <div className="text-sm text-text-muted">Cargando...</div> :
+        <Card><CardHeader><CardTitle>{t.overview.domainsRegistered}</CardTitle></CardHeader><CardContent>
+          {domains.isLoading ? <div className="text-sm text-text-muted">{t.common.loading}</div> :
            (domains.data?.domains || health.data?.domains)?.length ? <div className="flex flex-wrap gap-2">{(domains.data?.domains || health.data?.domains || []).map(d => (
              <Badge key={d} tone="default">{d}</Badge>
            ))}</div> : <div className="text-sm text-text-muted">No disponible.</div>}
         </CardContent></Card>
 
-        <Card><CardHeader><CardTitle>Estado operativo</CardTitle></CardHeader><CardContent className="space-y-3 text-sm">
-          <div className="flex justify-between"><span className="text-text-muted">API</span><span>{health.data?.status ?? "No disponible"}</span></div>
-          <div className="flex justify-between"><span className="text-text-muted">Base de datos</span><span>{health.data?.database ?? "No disponible"}</span></div>
-          <div className="flex justify-between"><span className="text-text-muted">Provider activo</span><span>{health.data?.active_provider ?? "No disponible"}</span></div>
+        <Card><CardHeader><CardTitle>{t.overview.operational}</CardTitle></CardHeader><CardContent className="space-y-3 text-sm">
+          <div className="flex justify-between"><span className="text-text-muted">API</span><span>{health.data?.status ?? t.common.unavailable}</span></div>
+          <div className="flex justify-between"><span className="text-text-muted">{t.common.database}</span><span>{health.data?.database ?? t.common.unavailable}</span></div>
+          <div className="flex justify-between"><span className="text-text-muted">{t.common.activeProvider}</span><span>{health.data?.active_provider ?? t.common.unavailable}</span></div>
           <div className="flex justify-between"><span className="text-text-muted">Versión</span><span className="case-mono">{health.data?.version ?? "N/A"}</span></div>
-          <div className="pt-2 text-xs text-text-dim">Solo se muestran datos devueltos por endpoints reales. No se inventan métricas históricas ni uptime.</div>
+          <div className="pt-2 text-xs text-text-dim">{t.overview.noInvented}</div>
         </CardContent></Card>
       </div>
     </div>

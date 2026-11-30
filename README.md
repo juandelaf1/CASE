@@ -1021,6 +1021,28 @@ These demonstrate the architecture's extensibility. Wiring them requires explici
 
 ---
 
+
+## Frontend (Next.js migration)
+
+A Next.js frontend is being migrated in `frontend/` as the future primary UI. Streamlit remains available until parity, security/deployment, Docker validation, and documentation criteria are met.
+
+**Implemented (real backend data, no simulated capabilities):**
+- **Stack:** Next.js 16 (App Router), React, TypeScript, Tailwind v4, shadcn/ui base, Lucide, TanStack Query/Table, RHF, Zod, Recharts, Vitest/RTL, Playwright config.
+- **BFF security:** explicit Route Handlers under `frontend/src/app/api/case/*` (no generic proxy). Server-only env: `CASE_API_BASE_URL`, `CASE_API_KEY`; never `NEXT_PUBLIC_*`, never localStorage/bundle.
+- **Screens:** Overview, Decision Workspace (`/api/v1/triage`), Human Review (pending/detail/approve/reject/escalate/under-review/modify with confirmation and Original/Requested/Applied comparison), Cases, Audit Trail, Domain Intelligence (7 registered domains), Seismic Intelligence (USGS adapter), Reliability & Providers (real health/providers/comparison), Settings (non-sensitive).
+- **i18n:** modular ES/EN with persistent local preference (no secrets).
+- **Quality:** frontend build PASS; Vitest 7 files/9 tests PASS; Docker compose config validated; images build and runtime validated with port override (API health, frontend 200, BFF health OK); `docker-compose.nextjs.yml` additive. Default ports may need override if 8000/3000 occupied.
+- **Security caveat:** without CASE end-user auth/roles, do not expose the BFF publicly; keep it private/behind an access-control layer. HITL `actor` is declared, not verified identity.
+
+**Run frontend locally:**
+```bash
+cd frontend
+cp .env.example .env.local   # set CASE_API_BASE_URL=http://127.0.0.1:8000
+npm install
+npm run dev
+```
+
+See `docs/NEXTJS_PARITY_MATRIX.md`, `docs/FRONTEND_SECURITY.md`, and `docs/AGENT_CONTEXT.md`.
 ## Quick Start
 
 ### Prerequisites
@@ -1042,7 +1064,7 @@ pip install -e ".[dev]"
 
 ```bash
 pytest tests/ -q --ignore=tests/unit/test_streamlit_client.py
-# Expected: 692 passed, 7 skipped
+# Expected: 868 passed, 7 skipped
 
 ruff check src
 # Expected: All checks passed
