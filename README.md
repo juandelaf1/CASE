@@ -1022,27 +1022,28 @@ These demonstrate the architecture's extensibility. Wiring them requires explici
 ---
 
 
-## Frontend (Next.js migration)
+## Frontend (Next.js)
 
-Next.js frontend in `frontend/` is the primary UI. Streamlit has been retired from the active runtime; see `docs/STREAMLIT_RETIREMENT_INVENTORY.md` for the executed retirement record.
+Next.js frontend in `frontend/` is the **primary UI**. Streamlit has been retired from the active runtime; see `docs/STREAMLIT_RETIREMENT_INVENTORY.md`.
 
 **Implemented (real backend data, no simulated capabilities):**
-- **Stack:** Next.js 16 (App Router), React, TypeScript, Tailwind v4, shadcn/ui base, Lucide, TanStack Query/Table, RHF, Zod, Recharts, Vitest/RTL, Playwright config.
-- **BFF security:** explicit Route Handlers under `frontend/src/app/api/case/*` (no generic proxy). Server-only env: `CASE_API_BASE_URL`, `CASE_API_KEY`; never `NEXT_PUBLIC_*`, never localStorage/bundle.
-- **Screens:** Overview, Decision Workspace (`/api/v1/triage`), Human Review (pending/detail/approve/reject/escalate/under-review/modify with confirmation and Original/Requested/Applied comparison), Cases, Audit Trail, Domain Intelligence (7 registered domains), Seismic Intelligence (USGS adapter), Reliability & Providers (real health/providers/comparison), Settings (non-sensitive).
-- **i18n:** modular ES/EN with persistent local preference (no secrets).
-- **Quality:** frontend build PASS; Vitest 7 files/9 tests PASS; Docker compose config validated; images build and runtime validated with port override (API health, frontend 200, BFF health OK); `docker-compose.nextjs.yml` additive. Default ports may need override if 8000/3000 occupied.
-- **Security/auth:** Next.js UI/BFF includes NextAuth (GitHub/Google/Credentials), protected routes, and verified session identity for HITL actor at BFF level. CASE backend still lacks end-user RBAC; deploy hardened (HTTPS, secrets, IdP/MFA, network controls) and treat as private/trusted until end-to-end backend authz exists.
+- **Stack:** Next.js 16 (App Router), React, TypeScript, Tailwind v4, shadcn/ui base, Lucide, TanStack Query/Table, RHF, Zod, Recharts, Vitest/RTL, Playwright.
+- **BFF + auth:** explicit Route Handlers under `frontend/src/app/api/case/*` (no generic proxy). NextAuth (GitHub/Google/Credentials), `proxy.ts` route protection, session-required BFF, verified session identity for HITL actor at BFF/UI level.
+- **Screens:** Overview, Decision Workspace (`/api/v1/triage`), Human Review (pending/detail/approve/reject/escalate/under-review/modify with confirmation and Original/Requested/Applied comparison), Cases, Audit Trail, Domain Intelligence, Seismic Intelligence, Reliability & Providers, Settings.
+- **i18n/a11y:** ES/EN with persistent locale; basic a11y (skip link, labels, focus-visible, table scopes, status/alert regions).
+- **Quality:** frontend build PASS; Vitest 8 files/10 tests PASS; Playwright 13/13 PASS.
 
 **Run frontend locally:**
 ```bash
 cd frontend
-cp .env.example .env.local   # set CASE_API_BASE_URL=http://127.0.0.1:8000
+cp .env.example .env.local
+# Set at minimum: CASE_API_BASE_URL, AUTH_SECRET, and one auth provider
 npm install
 npm run dev
 ```
 
-See `docs/NEXTJS_PARITY_MATRIX.md`, `docs/FRONTEND_SECURITY.md`, and `docs/AGENT_CONTEXT.md`.
+**Auth env vars:** see `frontend/.env.example`. Use OIDC (GitHub/Google) for normal use; Credentials is bootstrap-only.  
+**Security boundary:** frontend/BFF auth is real; CASE backend still lacks end-to-end user RBAC. Keep deployment hardened/private until backend authz is implemented. See `docs/FRONTEND_SECURITY.md` and `docs/PRODUCT_FINAL_NEXT_STEPS.md`.
 ## Quick Start
 
 ### Prerequisites

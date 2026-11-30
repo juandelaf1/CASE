@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-27  
 **Reference commit:** `48adb1d` (frontend scaffold)  
-**Status:** In progress — Next.js is primary migration target; Streamlit remains operational.
+**Status:** Next.js is the primary UI. Streamlit retired from active runtime.
 
 ## Legend
 - **Implemented**: Available in Next.js and connected to real backend/contracts.
