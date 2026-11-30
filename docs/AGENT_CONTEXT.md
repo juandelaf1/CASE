@@ -5,7 +5,7 @@
 - Next.js frontend scaffolded in `frontend/` (App Router, TS, Tailwind, TanStack Query, RHF, Zod, i18n ES/EN base).
 - Explicit BFF route handlers under `frontend/src/app/api/case/*`; server-only `CASE_API_BASE_URL`/`CASE_API_KEY`; no generic proxy.
 - Implemented real-data screens: Overview, Decision Workspace (`/api/v1/triage`), Human Review (HITL incl. modify), Cases, Audit, Domains, Seismic, Reliability/Providers, Settings.
-- Next.js frontend is the primary UI (build PASS, Vitest 8/10 PASS, Playwright 13/13 PASS, Docker runtime validated). Accepted security model: private/operator-only behind external access control; BFF not public without real CASE auth. Streamlit has been retired from the active runtime; see `docs/STREAMLIT_RETIREMENT_INVENTORY.md`.
+- Next.js frontend is the primary UI (build PASS, Vitest 8/10 PASS, Playwright 13/13 PASS, Docker runtime validated). Frontend auth is implemented with NextAuth (GitHub/Google/Credentials), proxy-protected routes, and verified session identity for HITL actor at BFF level. CASE backend still lacks end-user RBAC/identity; keep deployment hardened/private until end-to-end authz is implemented. Streamlit retired; see `docs/STREAMLIT_RETIREMENT_INVENTORY.md`.
 
 READ THIS FILE BEFORE MODIFYING CASE.
 

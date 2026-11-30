@@ -5,6 +5,7 @@ import { apiGet, apiPost } from "@/lib/api/client";
 import { Card, CardHeader, CardTitle, CardContent, Badge, Button, inputClass, labelClass } from "@/components/ui/primitives";
 import { AlertCircle, Loader2, RefreshCw, ShieldAlert, GitCompareArrows } from "lucide-react";
 import { useI18n } from "@/i18n/provider";
+import { useSession } from "next-auth/react";
 import type { PendingResponse } from "@/types/case";
 
 type Decision = any;
@@ -56,9 +57,10 @@ function fmt(v: unknown) {
 
 export default function HumanReviewPage() {
   const { t } = useI18n();
+  const { data: session } = useSession();
+  const sessionActor = String(session?.user?.email || session?.user?.name || "operator");
   const qc = useQueryClient();
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [actor, setActor] = useState("operator");
   const [justification, setJustification] = useState("");
   const [actionError, setActionError] = useState<any>(null);
   const [confirm, setConfirm] = useState<null | { kind: string; payload?: any }>(null);
@@ -76,7 +78,7 @@ export default function HumanReviewPage() {
   const mutate = useMutation({
     mutationFn: async ({ kind, payload }: { kind: string; payload?: any }) => {
       if (!selectedId) throw { message: "No decision selected" };
-      const base = { actor, justification };
+      const base = { actor: sessionActor, justification };
       if (kind === "under-review") return apiPost(`/api/case/hitl/${selectedId}/under-review`, base);
       if (kind === "approve") return apiPost(`/api/case/hitl/${selectedId}/approve`, base);
       if (kind === "reject") return apiPost(`/api/case/hitl/${selectedId}/reject`, base);
@@ -106,7 +108,7 @@ export default function HumanReviewPage() {
       urgency: ["LOW", "MEDIUM", "HIGH", "CRITICAL"].includes(d.urgency) ? d.urgency : "MEDIUM",
       confidence: typeof d.confidence === "number" ? d.confidence : 0.5,
       evidence_summary: d.evidence_summary || "",
-      actor: actor || "operator",
+      actor: sessionActor || "operator",
       notes: "",
       justification: justification || "",
     });
@@ -119,7 +121,7 @@ export default function HumanReviewPage() {
     if (!modifyForm.reason.trim()) return setActionError({ code: "VALIDATION", message: t.hitl.validationReason });
     if (!modifyForm.justification.trim()) return setActionError({ code: "VALIDATION", message: t.hitl.validationJustification });
     if (modifyForm.confidence < 0 || modifyForm.confidence > 1) return setActionError({ code: "VALIDATION", message: t.hitl.validationConfidence });
-    setConfirm({ kind: "modify", payload: { ...modifyForm, actor: modifyForm.actor.trim() || "operator" } });
+    setConfirm({ kind: "modify", payload: { ...modifyForm, actor: sessionActor || "operator" } });
   };
 
   const comparisonRows = useMemo(() => {
@@ -214,7 +216,7 @@ export default function HumanReviewPage() {
 
                   <div className="border-t border-border pt-4 space-y-3">
                     <div className="grid gap-3 sm:grid-cols-2">
-                      <Field label={t.common.actor} htmlFor="hitl-actor"><input id="hitl-actor" className={inputClass} value={actor} onChange={e => setActor(e.target.value)} /></Field>
+                      <Field label={t.common.actor} htmlFor="hitl-actor"><input id="hitl-actor" className={inputClass} value={sessionActor} readOnly disabled title={t.common.verifiedIdentity || "Verified identity"} /></Field>
                       <Field label="Justification"><input className={inputClass} value={justification} onChange={e => setJustification(e.target.value)} placeholder={t.common.justification} /></Field>
                     </div>
                     <Err e={actionError} onRefresh={() => { detail.refetch(); pending.refetch(); }} />
@@ -262,7 +264,7 @@ export default function HumanReviewPage() {
                     </select>
                   </Field>
                   <Field label={`${t.common.confidence} (0-1) *`} htmlFor="mod-confidence"><input id="mod-confidence" className={inputClass} type="number" min={0} max={1} step={0.01} value={modifyForm.confidence} onChange={e => setModifyForm({ ...modifyForm, confidence: Number(e.target.value) })} /></Field>
-                  <Field label={`${t.common.actor} *`} htmlFor="mod-actor"><input id="mod-actor" className={inputClass} value={modifyForm.actor} onChange={e => setModifyForm({ ...modifyForm, actor: e.target.value })} /></Field>
+                  <Field label={`${t.common.actor} *`} htmlFor="mod-actor"><input id="mod-actor" className={inputClass} value={sessionActor} readOnly disabled /></Field>
                 </div>
                 <Field label={`${t.common.reason} *`} htmlFor="mod-reason"><textarea id="mod-reason" className={inputClass + " min-h-24"} value={modifyForm.reason} onChange={e => setModifyForm({ ...modifyForm, reason: e.target.value })} /></Field>
                 <Field label={`${t.common.evidenceSummary} *`} htmlFor="mod-evidence"><textarea id="mod-evidence" className={inputClass + " min-h-20"} value={modifyForm.evidence_summary} onChange={e => setModifyForm({ ...modifyForm, evidence_summary: e.target.value })} /></Field>

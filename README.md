@@ -1032,7 +1032,7 @@ Next.js frontend in `frontend/` is the primary UI. Streamlit has been retired fr
 - **Screens:** Overview, Decision Workspace (`/api/v1/triage`), Human Review (pending/detail/approve/reject/escalate/under-review/modify with confirmation and Original/Requested/Applied comparison), Cases, Audit Trail, Domain Intelligence (7 registered domains), Seismic Intelligence (USGS adapter), Reliability & Providers (real health/providers/comparison), Settings (non-sensitive).
 - **i18n:** modular ES/EN with persistent local preference (no secrets).
 - **Quality:** frontend build PASS; Vitest 7 files/9 tests PASS; Docker compose config validated; images build and runtime validated with port override (API health, frontend 200, BFF health OK); `docker-compose.nextjs.yml` additive. Default ports may need override if 8000/3000 occupied.
-- **Security caveat:** without CASE end-user auth/roles, do not expose the BFF publicly; keep it private/behind an access-control layer. HITL `actor` is declared, not verified identity.
+- **Security/auth:** Next.js UI/BFF includes NextAuth (GitHub/Google/Credentials), protected routes, and verified session identity for HITL actor at BFF level. CASE backend still lacks end-user RBAC; deploy hardened (HTTPS, secrets, IdP/MFA, network controls) and treat as private/trusted until end-to-end backend authz exists.
 
 **Run frontend locally:**
 ```bash

@@ -8,8 +8,9 @@ const plexSans = IBM_Plex_Sans({ variable: "--font-plex-sans", subsets: ["latin"
 const plexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400","500"] });
 
 export const metadata: Metadata = {
-  title: "CASE — Hybrid Intelligence Platform",
-  description: "Case Assessment and Structured Evaluation",
+  title: { default: "CASE — Hybrid Intelligence Platform", template: "%s | CASE" },
+  description: "Case Assessment and Structured Evaluation - Operational decision support with HITL governance.",
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

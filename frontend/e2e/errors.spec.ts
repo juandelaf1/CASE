@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test';
+import { login } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => { localStorage.setItem('case.locale','en'); });
+  await login(page);
 });
 
 test('HITL shows conflict message on 409', async ({ page }) => {

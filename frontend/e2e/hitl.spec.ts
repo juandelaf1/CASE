@@ -1,4 +1,5 @@
 import { test, expect, type APIRequestContext } from '@playwright/test';
+import { login } from './helpers';
 
 const API = process.env.CASE_API_BASE_URL || 'http://127.0.0.1:18000';
 
@@ -17,6 +18,7 @@ async function createTriage(request: APIRequestContext, suffix: string) {
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => { localStorage.setItem('case.locale','en'); });
+  await login(page);
 });
 
 test('HITL approve flow', async ({ page, request }) => {
@@ -26,7 +28,6 @@ test('HITL approve flow', async ({ page, request }) => {
   await page.getByText(d.decision_id).first().click();
   await page.getByRole('button', { name: 'Approve', exact: true }).click();
   await expect(page.getByText(/Confirm/i).first()).toBeVisible();
-  await page.getByLabel(/Actor/i).fill('e2e-tester');
   await page.getByRole('button', { name: /^Confirm$/i }).click();
   await expect(page.getByText(/approved|Action completed/i).first()).toBeVisible({ timeout: 15000 });
 });

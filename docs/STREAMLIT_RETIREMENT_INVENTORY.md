@@ -7,7 +7,7 @@
 
 - [x] `docs/NEXTJS_PARITY_MATRIX.md` shows critical Streamlit capabilities implemented/validated in Next.js (or explicitly accepted as not migrated with justification).
 - [x] Frontend automated tests pass: Vitest/RTL and Playwright E2E for critical flows (baseline: 13 E2E).
-- [x] Security/access model defined: private/operator-only behind external access control; HITL actor declared, not verified identity.
+- [x] Security/access model defined: NextAuth-protected UI/BFF, verified HITL actor at BFF level; backend end-to-end RBAC still pending, deploy hardened/private.
 - [x] Docker/runtime validated (compose config, image build, runtime health/BFF OK with port override).
 - [x] Docs updated (operational docs); historical audits preserved as evidence.
 - [x] Explicit user authorization received ("EJECUTAR RETIRO STREAMLIT").

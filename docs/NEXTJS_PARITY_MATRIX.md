@@ -28,7 +28,7 @@
 | Evaluation / Counterfactual / Architecture pages | Yes | No | Legacy Streamlit-only | Retired demo surfaces; migrate only if real supported value is confirmed. |
 | Provider Lab / Comparison UI | Yes | Partial | Partial | Basic comparison form exists in Reliability; not full lab parity. |
 | I18N ES/EN | No | Partial | Implemented (baseline) | Modular ES/EN dictionaries, toggle with localStorage persistence, key screens/error states/loading/empty translated. Minor copy polish may remain. |
-| BFF explicit route handlers | No | Yes | Implemented | Explicit `/api/case/*` handlers, server-side env key, no generic proxy. Accepted deployment: private/operator-only behind external access control. |
+| BFF explicit route handlers + auth | No | Yes | Implemented | Explicit `/api/case/*` handlers, server-side env key, NextAuth session required, proxy protection, verified HITL actor. |
 | Tests (Vitest/RTL/Playwright) | Limited | Partial | Partial | Vitest 8 files/10 tests PASS; Playwright 13 E2E PASS (9 screens, triage submit, HITL approve/reject/escalate/under-review/modify, 409, 422, network failure). Timeout/offline browser simulation and broader edge cases still pending. |
 | Docker Next.js integration | No | Partial | Partial | Additive `frontend/Dockerfile`, `frontend/.dockerignore`, `docker-compose.nextjs.yml` created; standalone Next output enabled. `docker compose config` validated; `up --build` built images. Runtime validated with port override (18000/13000, 8000 occupied by external project): API `/health` OK, frontend `/overview` 200, BFF `/api/case/health` OK; then `down` cleaned up. Existing demo untouched. |
 
@@ -38,7 +38,7 @@
 |---|---|---|
 | Functional parity for critical flows | Baseline met | Overview, Triage, HITL, Cases, Audit, Domains, Seismic, Reliability, Settings implemented with real backend data. |
 | Automated tests | Baseline met | Vitest 8 files/10 tests PASS; Playwright 13 E2E PASS. |
-| Security/access | Met (private model) | BFF server-only secrets, explicit handlers, no `NEXT_PUBLIC_*`. Accepted: private/operator-only behind external access control; not public without real CASE auth. |
+| Security/access | Improved (frontend auth) | NextAuth auth, proxy-protected routes, verified HITL actor at BFF, server-only secrets. Backend end-to-end RBAC still pending; keep hardened/private until complete. |
 | Docker/deployment validation | Baseline met | Compose config validated; images build; runtime validated with port override (API health, frontend 200, BFF health OK). |
 | Documentation | Baseline met | README, AGENT_CONTEXT, MODULE_MAP, FRONTEND_SECURITY, parity matrix, retirement inventory updated. |
 

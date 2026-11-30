@@ -1,7 +1,10 @@
 import { NextRequest } from "next/server";
 import { caseApiFetch, errorResponse } from "@/lib/api/server";
+import { requireSession } from "@/lib/auth/server";
 export async function GET(req: NextRequest) {
   try {
+      const auth = await requireSession();
+      if (!auth.ok) return auth.response;
     const sp = new URL(req.url).searchParams;
     const minMagnitude = Number(sp.get("min_magnitude") ?? "4.5");
     const lookbackDays = Number(sp.get("lookback_days") ?? "30");

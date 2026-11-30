@@ -13,7 +13,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(defaultLocale);
   useEffect(() => {
     const stored = window.localStorage.getItem(LOCALE_KEY);
-    if (stored === "es" || stored === "en") setLocaleState(stored);
+    if (stored === "es" || stored === "en") { setLocaleState(stored); document.documentElement.lang = stored; }
   }, []);
   const setLocale = (l: Locale) => { setLocaleState(l); window.localStorage.setItem(LOCALE_KEY, l); document.documentElement.lang = l; };
   const value = useMemo(() => ({ locale, setLocale, t: dicts[locale] }), [locale]);

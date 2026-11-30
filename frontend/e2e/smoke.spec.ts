@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
+import { login } from './helpers';
 
 test('main navigation renders key pages', async ({ page }) => {
+  await login(page);
   await page.goto('/overview');
   await expect(page.getByRole('complementary').getByText('CASE', { exact: true })).toBeVisible();
   await page.goto('/decision-workspace');
@@ -10,6 +12,7 @@ test('main navigation renders key pages', async ({ page }) => {
 });
 
 test('all primary screens load', async ({ page }) => {
+  await login(page);
   for (const path of ['/overview','/decision-workspace','/human-review','/cases','/audit','/domains','/seismic','/reliability','/settings']) {
     await page.goto(path);
     await expect(page.locator('body')).toBeVisible();

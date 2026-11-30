@@ -114,5 +114,5 @@ A new scenario should **not** require changes to core orchestration logic, provi
 ## Frontend migration note
 
 - `frontend/` (Next.js) is the primary migration UI with BFF explicit route handlers and server-only CASE credentials.
-- Security model: private/operator-only behind external access control; BFF not public without real CASE auth/roles.
+- Security model: NextAuth-protected UI/BFF (GitHub/Google/Credentials), verified session actor for HITL at BFF level. CASE backend still lacks end-user RBAC; keep hardened/private until end-to-end authz exists.
 - Streamlit (`streamlit_app/`) retired from active runtime; Next.js is the primary UI.
