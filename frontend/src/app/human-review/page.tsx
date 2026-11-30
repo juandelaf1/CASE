@@ -169,7 +169,7 @@ export default function HumanReviewPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle>{t.hitl.pending}</CardTitle>
-            <Button variant="ghost" onClick={() => pending.refetch()} aria-label="Refrescar"><RefreshCw className="h-4 w-4" /></Button>
+            <Button variant="ghost" onClick={() => pending.refetch()} aria-label={t.common.refresh}><RefreshCw className="h-4 w-4" /></Button>
           </CardHeader>
           <CardContent className="space-y-2">
             {pending.isLoading && <div className="text-sm text-text-muted">{t.common.loading}</div>}
@@ -214,15 +214,15 @@ export default function HumanReviewPage() {
 
                   <div className="border-t border-border pt-4 space-y-3">
                     <div className="grid gap-3 sm:grid-cols-2">
-                      <Field label="Actor (declarado)"><input className={inputClass} value={actor} onChange={e => setActor(e.target.value)} /></Field>
+                      <Field label={t.common.actor} htmlFor="hitl-actor"><input id="hitl-actor" className={inputClass} value={actor} onChange={e => setActor(e.target.value)} /></Field>
                       <Field label="Justification"><input className={inputClass} value={justification} onChange={e => setJustification(e.target.value)} placeholder="Motivo de la acción" /></Field>
                     </div>
                     <Err e={actionError} onRefresh={() => { detail.refetch(); pending.refetch(); }} />
                     <div className="flex flex-wrap gap-2">
                       <Button variant="secondary" disabled={!canAct || mutate.isPending} onClick={() => mutate.mutate({ kind: "under-review" })}>{t.hitl.underReview}</Button>
-                      <Button disabled={!canAct || mutate.isPending} onClick={() => setConfirm({ kind: "approve" })}>Approve</Button>
-                      <Button variant="danger" disabled={!canAct || mutate.isPending} onClick={() => setConfirm({ kind: "reject" })}>Reject</Button>
-                      <Button variant="secondary" disabled={!canAct || mutate.isPending} onClick={() => setConfirm({ kind: "escalate", payload: { escalate_to: "supervisor" } })}>Escalate</Button>
+                      <Button disabled={!canAct || mutate.isPending} onClick={() => setConfirm({ kind: "approve" })}>{t.hitl.approve}</Button>
+                      <Button variant="danger" disabled={!canAct || mutate.isPending} onClick={() => setConfirm({ kind: "reject" })}>{t.hitl.reject}</Button>
+                      <Button variant="secondary" disabled={!canAct || mutate.isPending} onClick={() => setConfirm({ kind: "escalate", payload: { escalate_to: "supervisor" } })}>{t.hitl.escalate}</Button>
                       <Button variant="secondary" disabled={!canAct || mutate.isPending} onClick={openModify}><GitCompareArrows className="h-4 w-4" />{t.hitl.modify}</Button>
                     </div>
                     {!canAct && <div className="text-xs text-text-dim">{t.hitl.noActions} ({d.lifecycle}).</div>}

@@ -32,7 +32,7 @@ describe("HumanReviewPage", () => {
     await screen.findByText("d1");
     await user.click(screen.getByText("d1"));
     await screen.findByText(/Decision detail|Detalle de decisión/i);
-    await user.click(screen.getByRole("button", { name: "Approve" }));
+    await user.click(screen.getByRole("button", { name: /^Approve$|^Aprobar$/i }));
     await user.click(screen.getByRole("button", { name: /Confirmar|Confirm/i }));
     await waitFor(() => expect(screen.getByText(/409/)).toBeInTheDocument());
     expect(screen.getByText(/conflicto|concurrentemente/i)).toBeInTheDocument();
