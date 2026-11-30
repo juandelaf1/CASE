@@ -29,7 +29,7 @@
 | Provider Lab / Comparison UI | Yes | Partial | Partial | Basic comparison form exists in Reliability; not full lab parity. |
 | I18N ES/EN | No | Partial | Partial | Modular ES/EN dictionaries, toggle with localStorage persistence, key screens and error states translated; fine-grain sweep still pending. |
 | BFF explicit route handlers | No | Yes | Implemented | Explicit `/api/case/*` handlers, server-side env key, no generic proxy. |
-| Tests (Vitest/RTL/Playwright) | Limited | Partial | Partial | Vitest 8 files/10 tests PASS; Playwright 9 E2E PASS (9 screens, triage submit, HITL approve/modify, 409, 422). Reject/escalate/under-review/timeout/offline E2E still pending. |
+| Tests (Vitest/RTL/Playwright) | Limited | Partial | Partial | Vitest 8 files/10 tests PASS; Playwright 13 E2E PASS (9 screens, triage submit, HITL approve/reject/escalate/under-review/modify, 409, 422, network failure). Timeout/offline browser simulation and broader edge cases still pending. |
 | Docker Next.js integration | No | Partial | Partial | Additive `frontend/Dockerfile`, `frontend/.dockerignore`, `docker-compose.nextjs.yml` created; standalone Next output enabled. `docker compose config` validated; `up --build` built images. Runtime validated with port override (18000/13000, 8000 occupied by external project): API `/health` OK, frontend `/overview` 200, BFF `/api/case/health` OK; then `down` cleaned up. Existing demo untouched. |
 
 ## Streamlit retirement criteria status

@@ -40,3 +40,33 @@ test('HITL modify flow opens and validates', async ({ page, request }) => {
   await expect(page.getByText(/Original vs modification|Modify decision/i).first()).toBeVisible();
   await expect(page.getByLabel(/Reason/i)).toBeVisible();
 });
+
+
+test('HITL reject flow', async ({ page, request }) => {
+  const d = await createTriage(request, 'reject');
+  await page.goto('/human-review');
+  await expect(page.getByText(d.decision_id).first()).toBeVisible({ timeout: 15000 });
+  await page.getByText(d.decision_id).first().click();
+  await page.getByRole('button', { name: 'Reject', exact: true }).click();
+  await page.getByRole('button', { name: /^Confirm$/i }).click();
+  await expect(page.getByText(/rejected|Action completed/i).first()).toBeVisible({ timeout: 15000 });
+});
+
+test('HITL escalate flow', async ({ page, request }) => {
+  const d = await createTriage(request, 'escalate');
+  await page.goto('/human-review');
+  await expect(page.getByText(d.decision_id).first()).toBeVisible({ timeout: 15000 });
+  await page.getByText(d.decision_id).first().click();
+  await page.getByRole('button', { name: 'Escalate', exact: true }).click();
+  await page.getByRole('button', { name: /^Confirm$/i }).click();
+  await expect(page.getByText(/escalated|Action completed/i).first()).toBeVisible({ timeout: 15000 });
+});
+
+test('HITL under-review flow', async ({ page, request }) => {
+  const d = await createTriage(request, 'underreview');
+  await page.goto('/human-review');
+  await expect(page.getByText(d.decision_id).first()).toBeVisible({ timeout: 15000 });
+  await page.getByText(d.decision_id).first().click();
+  await page.getByRole('button', { name: /Under review|En revisión/i }).click();
+  await expect(page.getByText(/under_review|Action completed|applied/i).first()).toBeVisible({ timeout: 15000 });
+});

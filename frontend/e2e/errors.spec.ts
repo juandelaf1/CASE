@@ -37,3 +37,16 @@ test('triage shows validation-style error on 422', async ({ page }) => {
   await page.getByRole('button', { name: /Evaluar caso|Evaluate case/i }).click();
   await expect(page.getByText(/422|Invalid payload|inválid/i).first()).toBeVisible({ timeout: 10000 });
 });
+
+
+test('triage shows error on network failure', async ({ page }) => {
+  await page.route('**/api/case/domains', async route => {
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ domains: ['logistics'] }) });
+  });
+  await page.route('**/api/case/triage', async route => { await route.abort('failed'); });
+  await page.goto('/decision-workspace');
+  await page.getByLabel(/Domain|Dominio/i).selectOption('logistics');
+  await page.getByLabel(/Report text|Texto del reporte/i).fill('test report');
+  await page.getByRole('button', { name: /Evaluar caso|Evaluate case/i }).click();
+  await expect(page.getByText(/error|failed|network|fetch|unavailable/i).first()).toBeVisible({ timeout: 10000 });
+});
