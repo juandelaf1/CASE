@@ -284,7 +284,7 @@ export default function HumanReviewPage() {
                 <div className="overflow-auto">
                   <table className="w-full text-sm">
                     <thead><tr className="text-left text-xs uppercase text-text-muted border-b border-border">
-                      <th className="py-2 pr-3">{t.hitl.field}</th><th className="py-2 pr-3">{t.hitl.original}</th><th className="py-2 pr-3">{t.hitl.requested}</th><th className="py-2">{t.hitl.applied}</th>
+                      <th scope="col" className="py-2 pr-3">{t.hitl.field}</th><th scope="col" className="py-2 pr-3">{t.hitl.original}</th><th scope="col" className="py-2 pr-3">{t.hitl.requested}</th><th scope="col" className="py-2">{t.hitl.applied}</th>
                     </tr></thead>
                     <tbody>
                       {comparisonRows.map(r => (

@@ -28,7 +28,7 @@ export default function SeismicPage() {
     <Card><CardHeader><CardTitle>{t.seismic.events} ({events.data?.count ?? "—"})</CardTitle></CardHeader><CardContent>
       {events.isLoading && <LoadingState label={t.common.loading} />}
       {events.error && <ErrorState error={events.error} onRetry={()=>events.refetch()} />}
-      <div className="overflow-auto"><table className="w-full text-sm"><thead><tr className="text-left text-xs uppercase text-text-muted border-b border-border"><th className="py-2 pr-2">{t.seismic.time}</th><th className="py-2 pr-2">{t.seismic.mag}</th><th className="py-2 pr-2">{t.seismic.place}</th><th className="py-2 pr-2">{t.seismic.depth}</th><th className="py-2">{t.seismic.id}</th></tr></thead>
+      <div className="overflow-auto"><table className="w-full text-sm"><thead><tr className="text-left text-xs uppercase text-text-muted border-b border-border"><th scope="col" className="py-2 pr-2">{t.seismic.time}</th><th scope="col" className="py-2 pr-2">{t.seismic.mag}</th><th scope="col" className="py-2 pr-2">{t.seismic.place}</th><th scope="col" className="py-2 pr-2">{t.seismic.depth}</th><th scope="col" className="py-2">{t.seismic.id}</th></tr></thead>
       <tbody>{(events.data?.events||[]).map((e:any,i:number)=><tr key={e.id||i} className="border-b border-border/60"><td className="py-2 pr-2 text-xs">{formatDate(e.time || e.timestamp, locale)}</td><td className="py-2 pr-2">{e.magnitude ?? e.mag ?? "—"}</td><td className="py-2 pr-2">{e.place || e.location || "—"}</td><td className="py-2 pr-2">{e.depth_km ?? e.depth ?? "—"}</td><td className="py-2 case-mono text-xs">{e.id || "—"}</td></tr>)}</tbody></table></div>
     </CardContent></Card>
   </div>;

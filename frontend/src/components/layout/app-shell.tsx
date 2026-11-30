@@ -25,7 +25,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-bg text-text">
       <div className="lg:hidden flex items-center justify-between border-b border-border bg-surface px-4 py-3">
         <div className="flex items-center gap-2"><Shield className="h-5 w-5 text-teal" /><span className="font-semibold tracking-wide">CASE</span></div>
-        <button onClick={() => setOpen(v=>!v)} className="rounded-md border border-border p-2 text-text-muted hover:text-text" aria-label={open ? "Close menu" : "Open menu"}>
+        <button onClick={() => setOpen(v=>!v)} className="rounded-md border border-border p-2 text-text-muted hover:text-text" aria-label={open ? t.common.closeMenu : t.common.openMenu}>
           {open ? <X className="h-5 w-5"/> : <Menu className="h-5 w-5"/>}
         </button>
       </div>

@@ -20,7 +20,7 @@ export default function CasesPage() {
         <CardContent>
           {q.isLoading && <LoadingState label={t.common.loading} />}
           {q.error && <ErrorState error={q.error} onRetry={()=>q.refetch()} />}
-          <div className="overflow-auto"><table className="w-full text-sm"><thead><tr className="text-left text-xs uppercase text-text-muted border-b border-border"><th className="py-2 pr-2">Case</th><th className="py-2 pr-2">{t.common.domain}</th><th className="py-2 pr-2">{t.common.action}</th><th className="py-2 pr-2">{t.common.lifecycle}</th><th className="py-2">{t.common.confidence}</th></tr></thead>
+          <div className="overflow-auto"><table className="w-full text-sm"><thead><tr className="text-left text-xs uppercase text-text-muted border-b border-border"><th scope="col" className="py-2 pr-2">Case</th><th scope="col" className="py-2 pr-2">{t.common.domain}</th><th scope="col" className="py-2 pr-2">{t.common.action}</th><th scope="col" className="py-2 pr-2">{t.common.lifecycle}</th><th scope="col" className="py-2">{t.common.confidence}</th></tr></thead>
             <tbody>{(q.data?.decisions||[]).map((d:any)=>(<tr key={d.decision_id} className="border-b border-border/60 hover:bg-surface-2 cursor-pointer" onClick={()=>setSelected(d)}><td className="py-2 pr-2 case-mono text-xs">{d.case_id}</td><td className="py-2 pr-2">{d.domain}</td><td className="py-2 pr-2"><Badge tone={d.action==="approve"?"ok":d.action==="reject"?"crit":"warn"}>{d.action}</Badge></td><td className="py-2 pr-2">{d.lifecycle}</td><td className="py-2">{(Number(d.confidence||0)*100).toFixed(0)}%</td></tr>))}
             </tbody></table></div>
           {!q.isLoading && !q.error && (q.data?.decisions||[]).length===0 && <EmptyState label={t.cases.noCases} />}
