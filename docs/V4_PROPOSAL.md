@@ -17,7 +17,7 @@
 - **Persistence:** SQLite with append-only audit
 - **Health:** Rich health endpoint with domain/provider info
 - **Observability:** Correlation IDs in audit events
-- **UI:** 9-page Streamlit interface
+- **UI:** Next.js interface (Streamlit retired)
 
 ### Tested Isolated (Available for Future)
 - Governance Framework (RBAC, compliance)
@@ -58,7 +58,7 @@
 
 **What:** Expose `EvaluationRunner` via API for automated evaluation runs.
 
-**Why:** Currently evaluation is manual via Streamlit. API enables:
+**Why:** Currently evaluation is manual via UI. API enables:
 - CI/CD integration for regression testing
 - Automated benchmark runs
 - Programmatic evaluation workflows
@@ -100,7 +100,7 @@
 
 **What:** Add WebSocket endpoint for real-time case updates.
 
-**Why:** Streamlit polls for updates. WebSocket enables:
+**Why:** UI polls for updates. WebSocket enables:
 - Real-time decision notifications
 - Live HITL status updates
 - Push-based dashboard updates
@@ -108,7 +108,7 @@
 **How:**
 1. Add `/ws/cases/{case_id}` endpoint
 2. Publish events on decision lifecycle changes
-3. Streamlit subscribes to updates
+3. UI subscribes to updates
 4. Add connection management and heartbeat
 
 **Risk:** LOW — new endpoint, no core changes

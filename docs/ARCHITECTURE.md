@@ -11,7 +11,7 @@ CASE is a layered AI decision platform with clear separation of concerns:
 ```
 ┌─────────────────────────────────────────────────────────┐
 │                      UI Layer                           │
-│              Streamlit (display only)                   │
+│              Next.js UI (BFF + display)                 │
 └─────────────────────────┬───────────────────────────────┘
                           │ HTTP
 ┌─────────────────────────▼───────────────────────────────┐

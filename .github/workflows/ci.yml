@@ -45,4 +45,4 @@ jobs:
         run: mypy src --ignore-missing-imports
 
       - name: Pytest
-        run: pytest tests/ -q --ignore=tests/unit/test_streamlit_client.py
+        run: pytest tests/ -q

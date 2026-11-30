@@ -42,7 +42,7 @@
 
 ## Verificación recomendada (antes de uso controlado)
 - Gates: `python -m ruff check src tests scripts/reconcile_idempotency.py`, `python -m mypy src --ignore-missing-imports`, suite determinista no-live:  
-  `python -m pytest tests/ -q --ignore=tests/unit/test_streamlit_client.py --ignore=tests/integration/test_groq_live.py --ignore=tests/integration/test_ollama_integration.py`
+  `python -m pytest tests/ -q --ignore=tests/integration/test_groq_live.py --ignore=tests/integration/test_ollama_integration.py`
 - Seguridad/integridad/HITL/migraciones según necesidad: `tests/integration/test_evaluate_security.py`, `test_denial_effects.py`, `test_strict_authz_matrix.py`, `test_strict_integrity_e2e.py`, `test_idempotency_recovery.py`, `test_fault_injection_ag.py`, `test_hitl_functional.py`, `tests/unit/test_sqlite_migrations.py`.
 - Revisar `docs/AUTHZ_MATRIX_ENDPOINT_SCOPE.md`, `docs/MULTICONSUMER_SECURITY_HARDENING.md`, `docs/audits/CASE_SINGLE_CONSUMER_CONSOLIDATION_CLOSURE_2026-11-11.md`.
 

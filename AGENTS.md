@@ -77,7 +77,7 @@ Do not present isolated modules as connected. Do not claim isolated modules are 
 After any code change, all must pass:
 
 ```bash
-pytest tests/ -q --ignore=tests/unit/test_streamlit_client.py
+pytest tests/ -q
 ruff check src tests
 mypy src --ignore-missing-imports
 ```
@@ -87,7 +87,6 @@ Expected: 0 failures, 0 ruff errors, 0 mypy errors.
 ### Testing
 
 - Tests in `tests/unit/` and `tests/integration/`
-- `tests/unit/test_streamlit_client.py` is permanently skipped (ModuleNotFoundError)
 - `test_ollama_integration.py` tests are skipped when Ollama is not running
 - Do not fabricate test results
 - Do not modify tests to improve numbers

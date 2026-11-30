@@ -5,7 +5,7 @@
 - Next.js frontend scaffolded in `frontend/` (App Router, TS, Tailwind, TanStack Query, RHF, Zod, i18n ES/EN base).
 - Explicit BFF route handlers under `frontend/src/app/api/case/*`; server-only `CASE_API_BASE_URL`/`CASE_API_KEY`; no generic proxy.
 - Implemented real-data screens: Overview, Decision Workspace (`/api/v1/triage`), Human Review (HITL incl. modify), Cases, Audit, Domains, Seismic, Reliability/Providers, Settings.
-- Next.js frontend has baseline parity for critical flows (build PASS, Vitest 8/10 PASS, Playwright 13/13 PASS, Docker runtime validated). Accepted security model: private/operator-only behind external access control; BFF not public without real CASE auth. Streamlit remains operational until controlled retirement is executed per `docs/STREAMLIT_RETIREMENT_INVENTORY.md`.
+- Next.js frontend is the primary UI (build PASS, Vitest 8/10 PASS, Playwright 13/13 PASS, Docker runtime validated). Accepted security model: private/operator-only behind external access control; BFF not public without real CASE auth. Streamlit has been retired from the active runtime; see `docs/STREAMLIT_RETIREMENT_INVENTORY.md`.
 
 READ THIS FILE BEFORE MODIFYING CASE.
 
@@ -43,7 +43,7 @@ CASE (Case Assessment and Structured Evaluation) is a domain-agnostic, provider-
 |---|---|
 | `ruff check src tests` | PASS |
 | `mypy src --ignore-missing-imports` | PASS (118 source files) |
-| `pytest tests/ -q --ignore=tests/unit/test_streamlit_client.py` | 868 passed, 7 skipped, 0 failed |
+| `pytest tests/ -q` | 866 passed, 7 skipped, 0 failed |
 | Platform | Windows (PowerShell) |
 
 ---
@@ -52,7 +52,7 @@ CASE (Case Assessment and Structured Evaluation) is a domain-agnostic, provider-
 
 | Check | Result |
 |-------|--------|
-| pytest | 868 passed, 7 skipped, 0 failed (verified 2026-11-27) |
+| pytest | 866 passed, 7 skipped, 0 failed (verified 2026-11-27) |
 | ruff | 0 errors |
 | mypy | 0 errors (118 source files) |
 | Integration tests | Includes 7 skipped Ollama integration tests when Ollama is not running |
@@ -79,7 +79,7 @@ These components are wired into the running system via `composition.py` and `Tri
 | CloudProvider | CONNECTED | Available via provider swap |
 | SQLite persistence | CONNECTED | Decision repo, audit adapter |
 | FastAPI API | CONNECTED | Modular routers in `case_api/api/v1/routers/`; delegates to TriageEngine/services; includes evaluate/seismic/hitl/triage |
-| Streamlit UI | CONNECTED | Display only, reads from API |
+| Streamlit UI | RETIRED | Removed from active runtime; Next.js is primary UI |
 
 ### What Is ISOLATED (Not Connected to Pipeline)
 
@@ -123,7 +123,7 @@ These modules exist as standalone implementations. They are tested in isolation 
 - OllamaProvider (13 tests + 5 integration)
 - CloudProvider (28 tests)
 - Evaluation Framework (runner, metrics, reports)
-- Streamlit UI (Decision Center, Status, HITL display)
+- Next.js UI (Decision Workspace, Human Review, Cases, Audit, Domains, Seismic, Reliability, Settings)
 - HITL Lifecycle (6 API endpoints, lifecycle states, audit)
 - Security Evaluation (31 tests, 10 attack scenarios)
 - Risk-Based Automation (12 tests + 3 security)
@@ -232,7 +232,7 @@ These modules exist as standalone implementations. They are tested in isolation 
 After any code change:
 
 ```powershell
-python -m pytest tests/ -q --ignore=tests/unit/test_streamlit_client.py
+python -m pytest tests/ -q
 python -m ruff check src tests
 python -m mypy src --ignore-missing-imports
 ```

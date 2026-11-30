@@ -110,7 +110,7 @@ Every integration must answer: **WHY**, **WHAT PROBLEM**, **INPUT**, **OUTPUT**,
 | **Input** | `TriageDecision` / `AuditEvent` |
 | **Output** | Query results from SQLite |
 | **Contract** | `DecisionRepository` ABC + `AuditPort` ABC |
-| **Consumer** | `TriageEngine`, API endpoints, Streamlit UI |
+| **Consumer** | `TriageEngine`, API endpoints, Next.js UI |
 | **Integration Seam** | `composition.py:104-106` |
 | **Tests** | `tests/unit/test_persistence_roundtrip.py` (10), `tests/unit/test_audit_integrity.py` (6) |
 | **Value** | HIGH — durability + auditability |
@@ -128,7 +128,7 @@ Every integration must answer: **WHY**, **WHAT PROBLEM**, **INPUT**, **OUTPUT**,
 | **Input** | HTTP requests (JSON) |
 | **Output** | HTTP responses (JSON) |
 | **Contract** | Pydantic request/response models in `app.py` |
-| **Consumer** | External clients, Streamlit UI |
+| **Consumer** | External clients, Next.js UI |
 | **Integration Seam** | `app.py` — 13 endpoints |
 | **Tests** | `tests/unit/test_api_*.py`, `tests/integration/test_api_*.py` |
 | **Value** | HIGH — programmatic access |
@@ -136,7 +136,7 @@ Every integration must answer: **WHY**, **WHAT PROBLEM**, **INPUT**, **OUTPUT**,
 
 ---
 
-### 7. Streamlit UI (Connected)
+### 7. Next.js UI (Connected)
 
 | Field | Value |
 |-------|-------|
@@ -147,8 +147,8 @@ Every integration must answer: **WHY**, **WHAT PROBLEM**, **INPUT**, **OUTPUT**,
 | **Output** | Visual displays of decisions, audit trails, provider metrics |
 | **Contract** | `CASEClient` → API |
 | **Consumer** | Human operators |
-| **Integration Seam** | `streamlit_app/` — 9 views |
-| **Tests** | `tests/unit/test_streamlit_client.py` (skipped — ModuleNotFoundError) |
+| **Integration Seam** | `frontend/` — Next.js app (Streamlit retired) |
+| **Tests** | Streamlit client tests removed with retirement |
 | **Value** | HIGH — human interface |
 | **Risk** | NONE — already connected |
 
@@ -493,7 +493,7 @@ Every integration must answer: **WHY**, **WHAT PROBLEM**, **INPUT**, **OUTPUT**,
 After all V3 changes:
 
 ```bash
-pytest tests/ -q --ignore=tests/unit/test_streamlit_client.py
+pytest tests/ -q
 ruff check src tests
 mypy src --ignore-missing-imports
 ```

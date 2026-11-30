@@ -115,4 +115,4 @@ A new scenario should **not** require changes to core orchestration logic, provi
 
 - `frontend/` (Next.js) is the primary migration UI with BFF explicit route handlers and server-only CASE credentials.
 - Security model: private/operator-only behind external access control; BFF not public without real CASE auth/roles.
-- Streamlit (`streamlit_app/`) remains operational until controlled retirement is executed per `docs/STREAMLIT_RETIREMENT_INVENTORY.md`.
+- Streamlit (`streamlit_app/`) retired from active runtime; Next.js is the primary UI.

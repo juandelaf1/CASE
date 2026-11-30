@@ -7,13 +7,13 @@
 ## Legend
 - **Implemented**: Available in Next.js and connected to real backend/contracts.
 - **Partial**: Present but incomplete coverage/UX/tests.
-- **Streamlit only**: Exists in Streamlit, not yet in Next.js.
+- **Legacy Streamlit-only**: Existed in retired Streamlit UI; migrate only if real supported value is confirmed.
 - **Experimental/Isolated**: Exists in repo but not a real connected CASE capability.
 - **Redundant/Out of scope**: Not required for CASE product parity.
 
 ## Matrix
 
-| Capability | Streamlit | Next.js | Status | Notes |
+| Capability | Legacy Streamlit | Next.js | Status | Notes |
 |---|---:|---:|---|---|
 | Overview / Control Room | Yes | Yes | Partial | Next.js shows real health/domains/providers/cases/HITL counts; does not replicate all Streamlit charts/funnels yet. |
 | Decision Workspace / Triage | Yes | Yes | Implemented (baseline) | Real `/api/v1/triage` via BFF; form validation, error states, result panels, E2E submit/422/network failure covered. |
@@ -25,7 +25,7 @@
 | Seismic Intelligence | Yes | Yes | Partial | Real USGS adapter health/events through CASE BFF; table view, no map yet. |
 | Reliability & Providers | Yes | Yes | Partial | Real health/providers and comparison action; no invented circuit-breaker/latency history metrics. |
 | Settings | Partial | Yes | Partial | Language preference and non-sensitive env info only; no secrets/users/roles. |
-| Evaluation / Counterfactual / Architecture pages | Yes | No | Streamlit only | Evaluate/counterfactual/architecture are Streamlit/demo surfaces; migrate only if real supported value is confirmed. |
+| Evaluation / Counterfactual / Architecture pages | Yes | No | Legacy Streamlit-only | Retired demo surfaces; migrate only if real supported value is confirmed. |
 | Provider Lab / Comparison UI | Yes | Partial | Partial | Basic comparison form exists in Reliability; not full lab parity. |
 | I18N ES/EN | No | Partial | Implemented (baseline) | Modular ES/EN dictionaries, toggle with localStorage persistence, key screens/error states/loading/empty translated. Minor copy polish may remain. |
 | BFF explicit route handlers | No | Yes | Implemented | Explicit `/api/case/*` handlers, server-side env key, no generic proxy. Accepted deployment: private/operator-only behind external access control. |
@@ -42,4 +42,4 @@
 | Docker/deployment validation | Baseline met | Compose config validated; images build; runtime validated with port override (API health, frontend 200, BFF health OK). |
 | Documentation | Baseline met | README, AGENT_CONTEXT, MODULE_MAP, FRONTEND_SECURITY, parity matrix, retirement inventory updated. |
 
-**Retirement readiness:** Ready for **controlled retirement execution** once user gives final explicit confirmation. Execute per `docs/STREAMLIT_RETIREMENT_INVENTORY.md`.
+**Retirement readiness:** **Executed** (user confirmed `EJECUTAR RETIRO STREAMLIT`). See `docs/STREAMLIT_RETIREMENT_INVENTORY.md`.

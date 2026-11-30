@@ -168,6 +168,4 @@ A safe system does NOT rely solely on LLM behavior. Even if the LLM is fully com
 | `test_reliability.py` | 30 | 30 | 0 | 0 |
 | `test_security.py` | 28 | 28 | 0 | 0 |
 | `test_sqlite.py` | 10 | 10 | 0 | 0 |
-| `test_streamlit_boundary.py` | 2 | 2 | 0 | 0 |
-| `test_streamlit_client.py` | 17 | 17 | 0 | 0 |
 | **Total** | **336** | **329** | **7** | **0** |

@@ -49,18 +49,18 @@ Register additional domains (logistics, infrastructure) and run cross-domain eva
 
 **Risk:** Domain policies may need refinement.
 
-### Option C: Streamlit Deployment
+### Option C: Frontend Deployment (Next.js)
 
-Deploy the Streamlit UI to Render alongside the existing API service.
+Deploy the Next.js UI alongside the existing API service.
 
 **Work:**
-- Configure Render service for Streamlit
+- Configure deployment for Next.js frontend
 - Connect to deployed API
 - Test end-to-end flow in production-like environment
 
 **Value:** Complete deployed product demo.
 
-**Risk:** Render Streamlit hosting limitations.
+**Risk:** Hosting/configuration complexity.
 
 ### Option D: Advanced Evaluation
 

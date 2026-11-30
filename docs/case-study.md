@@ -19,7 +19,7 @@ Using LLM outputs directly for operational decisions is risky: responses can be 
 
 ## Evidence
 - **Automated quality signals:** repository-documented test, lint, and type-check results (pytest/ruff/mypy snapshots) and extensive test suites across contracts, reliability, behavioral/security/bias/regression areas.
-- **Runtime interfaces:** FastAPI endpoints, Streamlit UI, demo scripts, and HITL/audit flows for observable behavior.
+- **Runtime interfaces:** FastAPI endpoints, Next.js UI, demo scripts, and HITL/audit flows for observable behavior.
 - **Provider abstraction in practice:** mock and live-capable provider integrations (subject to environment/config) behind the same interface.
 - **Documented architecture/state:** `ARCHITECTURE.md`, `DEVELOPMENT_STATUS.md`, `DECISION_LOG.md`, capability audit, and explicit limitations/isolated modules.
 

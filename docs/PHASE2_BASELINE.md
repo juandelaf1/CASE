@@ -13,7 +13,7 @@
 | ruff | All checks passed |
 | mypy | Success: no issues found (84 source files) |
 | API health | `GET /health` → `{"status":"ok","version":"1.0.0"}` |
-| Streamlit | HTTP 200 on localhost:8501 |
+| Next.js UI | HTTP 200 on localhost:3000 (frontend dev) |
 
 ## Frozen Invariants
 
@@ -39,7 +39,7 @@ All 15 frozen invariants (I01-I15) verified and active.
 | 14 | GET | `/api/v1/cases/{case_id}` | Phase 2 |
 | 15 | GET | `/api/v1/providers` | Phase 2 |
 
-## Streamlit Pages
+## Legacy UI Pages (retired Streamlit)
 
 | Section | Page | Status |
 |---------|------|--------|

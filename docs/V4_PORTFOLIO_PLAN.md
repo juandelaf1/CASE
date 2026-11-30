@@ -10,7 +10,7 @@
 
 ### What the User Sees
 
-**12 Streamlit pages** organized in two groups:
+**12 UI pages** organized in two groups (Streamlit legacy retired):
 
 **DEMO FLOW (primary):**
 - Decision Center — landing page, 3 pre-built demo cases, full pipeline visualization

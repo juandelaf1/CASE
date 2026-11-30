@@ -14,13 +14,13 @@
 
 ## Ejecución
 - API: `uvicorn case_api.api.v1.app:app --reload --host 0.0.0.0 --port 8000`
-- UI: `streamlit run streamlit_app/app.py`
+- UI: `cd frontend && npm run dev` (set `CASE_API_BASE_URL=http://127.0.0.1:8000`)
 - Docs: `http://localhost:8000/docs`
 
 ## Quality gates (deterministas, sin live)
 - `ruff check src tests`
 - `mypy src --ignore-missing-imports`
-- `pytest tests/ -q --ignore=tests/unit/test_streamlit_client.py --ignore=tests/integration/test_groq_live.py --ignore=tests/integration/test_ollama_integration.py`
+- `pytest tests/ -q --ignore=tests/integration/test_groq_live.py --ignore=tests/integration/test_ollama_integration.py`
 
 > Nota: `.env` local puede definir proveedores/credenciales; `tests/conftest.py` fuerza `CASE_PROVIDER=mock` en corridas no marcadas como `live`. Tests live (`pytest -m live` / archivos `test_groq_live.py`, integraciones externas) son opt-in y requieren servicios/keys.
 

@@ -16,7 +16,7 @@
 ## Docker / Render (estado actual)
 - `Dockerfile`: imagen slim, usuario no-root, healthcheck `/health`, volumen de datos configurable.
 - `render.yaml`: plantilla con defaults seguros sugeridos (security vars presentes, secret sync: false) pero **debe revisarse** antes de cualquier despliegue (URLs, scopes mínimos, proveedor, persistencia, políticas de red). `autoDeploy` y exposición pública requieren decisión humana.
-- UI (`streamlit`) consume API: asegurar que la API no quede abierta en despliegues expuestos.
+- UI Next.js (BFF) consume API server-side: mantener BFF privado/detrás de control de acceso; no exponer credenciales CASE al cliente.
 
 ## Checklist previa (obligatoria, no ejecutada aquí)
 - [ ] Threat model y revisión de seguridad (independiente para C/D).

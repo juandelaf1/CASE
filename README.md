@@ -107,7 +107,7 @@ El insight arquitectónico es que **la incertidumbre debería aumentar la interv
 ```mermaid
 graph TB
     subgraph Presentation
-        UI[Streamlit UI]
+        UI[Next.js UI]
     end
 
     subgraph API_LAYER
@@ -306,7 +306,7 @@ Estos componentes están cableados al sistema en ejecución vía `composition.py
 | CostModel | `evaluation/cost.py` | Conectado |
 | Persistencia SQLite | `case_infra/persistence/` | Conectado |
 | API FastAPI (11 endpoints) | `case_api/api/v1/app.py` | Conectado |
-| UI Streamlit | `streamlit_app/` | Conectado |
+| UI Next.js | `frontend/` | Conectado (primaria) |
 | Framework de evaluación | `evaluation/` | Conectado |
 
 ### Implementado pero Aislado
@@ -347,7 +347,7 @@ pip install -e ".[dev]"
 ### Verificar
 
 ```bash
-pytest tests/ -q --ignore=tests/unit/test_streamlit_client.py
+pytest tests/ -q
 # Esperado: 692 passed, 7 skipped
 
 ruff check src
@@ -367,7 +367,7 @@ uvicorn case_api.api.v1.app:app --reload --host 0.0.0.0 --port 8000
 ### Ejecutar la UI
 
 ```bash
-streamlit run streamlit_app/app.py
+cd frontend && npm run dev  # set CASE_API_BASE_URL=http://127.0.0.1:8000
 ```
 
 ### Ejecutar un Demo
@@ -382,7 +382,7 @@ python examples/demo_auto_approve.py
 
 ### Paso 1 — Decision Center
 
-Abre Streamlit y navega a Decision Center. La sección hero explica:
+Abre el frontend Next.js (`/decision-workspace`) para evaluar casos. El flujo explica:
 
 > CASE no delega ciegamente la decisión al LLM.
 
@@ -465,9 +465,9 @@ CASE incluye un framework de evaluación determinista para medir la calidad de d
 
 ### Alcance
 
-- **Evaluation** (streamlit_app/views/evaluation.py) → datos sintéticos con MockProvider
-- **Counterfactual** (streamlit_app/views/counterfactual.py) → testing controlado de sesgos
-- **Comparison LIVE** (streamlit_app/views/comparison.py) → providers reales cuando están disponibles
+- **Evaluation** (legacy Streamlit, retired) → datos sintéticos con MockProvider
+- **Counterfactual** (legacy Streamlit, retired) → testing controlado de sesgos
+- **Comparison LIVE** (`frontend/src/app/reliability/page.tsx` + BFF) → providers reales cuando están disponibles
 
 Las evaluaciones sintéticas y los resultados de MockProvider están claramente etiquetados como SIMULADO / EN VIVO en la UI. Ningún resultado mock se presenta como live.
 
@@ -501,7 +501,7 @@ Todos los providers implementan el puerto `LLMProvider`. El provider se seleccio
 
 ### Comparación de Providers (Requisito Académico)
 
-La vista Comparison (streamlit_app/views/comparison.py) soporta comparación de decisiones entre providers. Para comparación en vivo:
+La vista Reliability/Comparison en Next.js (`frontend/src/app/reliability/page.tsx`) soporta comparación de decisiones entre providers vía BFF. Para comparación en vivo:
 
 1. **Groq**: Ejecuta triage con `CASE_PROVIDER=groq` — inferencia real de API
 2. **Ollama**: Ejecuta triage con `CASE_PROVIDER=ollama` — requiere servidor Ollama local
@@ -584,14 +584,14 @@ from case_core.providers.cloud import CloudProvider
 | Bias | bias_evaluation | Análisis de pares contrafactuales |
 | Regression | regression | Casos normales, borde, fallo, inyección |
 | Persistence | sqlite | Tests de adaptadores SQLite |
-| Boundary | streamlit_boundary | Límite de integración Streamlit |
+| Boundary | (retired) | Streamlit boundary tests removed with Streamlit retirement |
 | Isolated | governance, hybrid_decision, ml_adaptation, production, real_estate_domain, specialist_models | Tests de módulos aislados |
 
 ### Ejecución de Tests
 
 ```bash
 # Todos los tests
-pytest tests/ -q --ignore=tests/unit/test_streamlit_client.py
+pytest tests/ -q
 
 # Suite específica
 pytest tests/unit/test_behavioral.py -v
@@ -678,7 +678,7 @@ CASE/
 │   ├── unit/                # 40 archivos de test
 │   └── integration/         # 14 archivos de test
 ├── examples/                # 6 scripts de demo
-├── streamlit_app/           # UI Streamlit
+├── frontend/                # Next.js UI (primary)
 ├── docs/                    # Arquitectura, estado, roadmap
 ├── pyproject.toml           # Configuración del proyecto
 └── README.md                # Este archivo
@@ -801,7 +801,7 @@ The architectural insight is that **uncertainty should increase human involvemen
 ```mermaid
 graph TB
     subgraph Presentation
-        UI[Streamlit UI]
+        UI[Next.js UI]
     end
 
     subgraph API_LAYER
@@ -1000,7 +1000,7 @@ These components are wired into the running system via `composition.py` and `Tri
 | CostModel | `evaluation/cost.py` | Connected |
 | SQLite persistence | `case_infra/persistence/` | Connected |
 | FastAPI API (11 endpoints) | `case_api/api/v1/app.py` | Connected |
-| Streamlit UI | `streamlit_app/` | Connected |
+| Next.js UI | `frontend/` | Connected (primary) |
 | Evaluation framework | `evaluation/` | Connected |
 
 ### Implemented but Isolated
@@ -1024,7 +1024,7 @@ These demonstrate the architecture's extensibility. Wiring them requires explici
 
 ## Frontend (Next.js migration)
 
-A Next.js frontend in `frontend/` is the primary migration target and has baseline parity for critical CASE flows. Streamlit remains operational until controlled retirement is executed (see `docs/STREAMLIT_RETIREMENT_INVENTORY.md`).
+Next.js frontend in `frontend/` is the primary UI. Streamlit has been retired from the active runtime; see `docs/STREAMLIT_RETIREMENT_INVENTORY.md` for the executed retirement record.
 
 **Implemented (real backend data, no simulated capabilities):**
 - **Stack:** Next.js 16 (App Router), React, TypeScript, Tailwind v4, shadcn/ui base, Lucide, TanStack Query/Table, RHF, Zod, Recharts, Vitest/RTL, Playwright config.
@@ -1063,8 +1063,8 @@ pip install -e ".[dev]"
 ### Verify
 
 ```bash
-pytest tests/ -q --ignore=tests/unit/test_streamlit_client.py
-# Expected: 868 passed, 7 skipped
+pytest tests/ -q
+# Expected: 866 passed, 7 skipped
 
 ruff check src
 # Expected: All checks passed
@@ -1083,7 +1083,7 @@ uvicorn case_api.api.v1.app:app --reload --host 0.0.0.0 --port 8000
 ### Run the UI
 
 ```bash
-streamlit run streamlit_app/app.py
+cd frontend && npm run dev  # set CASE_API_BASE_URL=http://127.0.0.1:8000
 ```
 
 ### Run a Demo
@@ -1098,7 +1098,7 @@ python examples/demo_auto_approve.py
 
 ### Step 1 — Decision Center
 
-Open Streamlit and navigate to Decision Center. The hero section explains:
+Open the Next.js frontend (`/decision-workspace`) to evaluate cases. The flow explains:
 
 > CASE no delega ciegamente la decisión al LLM.
 
@@ -1181,9 +1181,9 @@ CASE includes a deterministic evaluation framework for measuring decision qualit
 
 ### Scope
 
-- **Evaluation** (streamlit_app/views/evaluation.py) → synthetic data with MockProvider
-- **Counterfactual** (streamlit_app/views/counterfactual.py) → controlled bias testing
-- **Comparison LIVE** (streamlit_app/views/comparison.py) → real providers when available
+- **Evaluation** (legacy Streamlit, retired) → synthetic data with MockProvider
+- **Counterfactual** (legacy Streamlit, retired) → controlled bias testing
+- **Comparison LIVE** (`frontend/src/app/reliability/page.tsx` + BFF) → real providers when available
 
 Synthetic evaluations and MockProvider results are clearly labeled as SIMULADO / EN VIVO in the UI. No mock result is presented as live.
 
@@ -1217,7 +1217,7 @@ All providers implement the `LLMProvider` port. Provider is selected at startup 
 
 ### Provider Comparison (Academic Requirement)
 
-The Comparison view (`streamlit_app/views/comparison.py`) supports comparing decisions across providers. For live comparison:
+The Reliability/Comparison view in Next.js (`frontend/src/app/reliability/page.tsx`) supports comparing decisions across providers via BFF. For live comparison:
 
 1. **Groq**: Run triage with `CASE_PROVIDER=groq` — real API inference
 2. **Ollama**: Run triage with `CASE_PROVIDER=ollama` — requires local Ollama server
@@ -1300,14 +1300,14 @@ from case_core.providers.cloud import CloudProvider
 | Bias | bias_evaluation | Counterfactual pair analysis |
 | Regression | regression | Normal, edge, failure, injection cases |
 | Persistence | sqlite | SQLite adapter tests |
-| Boundary | streamlit_boundary | Streamlit integration boundary |
+| Boundary | (retired) | Streamlit boundary tests removed with Streamlit retirement |
 | Isolated | governance, hybrid_decision, ml_adaptation, production, real_estate_domain, specialist_models | Tests for isolated modules |
 
 ### Running Tests
 
 ```bash
 # All tests
-pytest tests/ -q --ignore=tests/unit/test_streamlit_client.py
+pytest tests/ -q
 
 # Specific suite
 pytest tests/unit/test_behavioral.py -v
@@ -1394,7 +1394,7 @@ CASE/
 │   ├── unit/                # 40 test files
 │   └── integration/         # 14 test files
 ├── examples/                # 6 demo scripts
-├── streamlit_app/           # Streamlit UI
+├── frontend/                # Next.js UI (primary)
 ├── docs/                    # Architecture, status, roadmap
 ├── pyproject.toml           # Project configuration
 └── README.md                # This file

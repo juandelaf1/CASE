@@ -51,7 +51,7 @@ CASE is a domain-agnostic, provider-agnostic AI Decision Platform that transform
 ## Current Architecture — Connected Pipeline (V3)
 
 ```
-Streamlit (display only)
+Next.js UI (BFF + display)
    ↓
 FastAPI (HTTP adapter, 15 endpoints)
    ↓
@@ -101,7 +101,7 @@ CASE v1 consolidates the Foundation, Providers/Evaluation/UI, Governance, and Fi
 | UrbanAutomationPolicy | CONNECTED | Domain-specific risk assessment |
 | InfrastructureAutomationPolicy | CONNECTED | Domain-specific risk assessment |
 | Evaluation Runner | CONNECTED | Single + dataset execution |
-| Streamlit UI | CONNECTED | Decision Center, Status, HITL |
+| Next.js UI | CONNECTED | Decision Workspace, Human Review, Cases, Audit, Domains, Seismic, Reliability, Settings |
 | HITL Lifecycle | CONNECTED | 6 API endpoints |
 | Security Evaluation | CONNECTED | 31 tests, 10 attack scenarios |
 | Risk-Based Automation | CONNECTED | AutomationEvaluator, risk matrix |
@@ -251,7 +251,7 @@ CASE v1 consolidates the Foundation, Providers/Evaluation/UI, Governance, and Fi
 
 | Phase | Name | Connected | Tests | Status |
 |-------|------|-----------|-------|--------|
-| Phase 1 | CASE v1 + Streamlit UI | YES | 393 | COMPLETED & CONNECTED |
+| Phase 1 | CASE v1 + UI | YES | 393 | COMPLETED & CONNECTED |
 | Phase 2 | Evidence Capabilities | YES | 568 | COMPLETED & CONNECTED |
 | Isolated | Logistics Intelligence | NO | 26 | IMPLEMENTED, ISOLATED |
 | Isolated | ML Adaptation | NO | 26 | IMPLEMENTED, ISOLATED |
@@ -266,7 +266,7 @@ CASE v1 consolidates the Foundation, Providers/Evaluation/UI, Governance, and Fi
 
 ## Current Priority
 
-**Phase 3 — Proposed.** See `docs/PHASE3_PROPOSAL.md` for options: Real Provider Integration, Multi-Domain Expansion, Streamlit Deployment, or Advanced Evaluation.
+**Phase 3 — Proposed.** See `docs/PHASE3_PROPOSAL.md` for options: Real Provider Integration, Multi-Domain Expansion, Frontend Deployment, or Advanced Evaluation.
 
 ---
 
@@ -278,7 +278,7 @@ CASE v1 consolidates the Foundation, Providers/Evaluation/UI, Governance, and Fi
 | Docker Hub Image | PUBLISHED | https://hub.docker.com/r/juandelaf/case |
 | GitHub Release v1.0.0 | PUBLISHED | https://github.com/juandelaf1/CASE/releases/tag/v1.0.0 |
 | Render API | LIVE | https://case-xhvh.onrender.com |
-| Render Streamlit UI | CONFIGURED | Requires manual Render service creation |
+| Render Streamlit UI | RETIRED | Replaced by Next.js frontend deployment strategy |
 
 ---
 

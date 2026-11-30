@@ -31,7 +31,7 @@
 
 | Check | Result |
 |-------|--------|
-| pytest | **868 passed, 7 skipped, 0 failed** (`--ignore=tests/unit/test_streamlit_client.py`) |
+| pytest | **866 passed, 7 skipped, 0 failed** (`pytest tests/ -q`) |
 | ruff | 0 errors |
 | mypy | 0 errors (118 source files, `--ignore-missing-imports`) |
 | CI | GitHub Actions workflow (`.github/workflows/ci.yml`) |
@@ -44,7 +44,7 @@
 ### 4.1 Connected Pipeline (Running System)
 
 ```
-Streamlit (display only)
+Next.js UI (BFF + display)
    ↓
 FastAPI (HTTP adapter, modular routers; includes triage/evaluate/hitl/audit/seismic/comparison/providers)
    ↓
@@ -236,7 +236,6 @@ These modules exist as standalone implementations. They are tested but NOT wired
 | test_security.py | 31 | PASS | security |
 | test_specialist_models.py | 21 | PASS | unit (isolated) |
 | test_sqlite.py | 10 | PASS | persistence |
-| test_streamlit_boundary.py | 2 | PASS | boundary |
 | test_triage_engine.py | 25 | PASS | unit |
 | test_validation.py | 24 | PASS | validation |
 | test_cost_model.py | 12 | PASS | unit |
@@ -261,7 +260,7 @@ These modules exist as standalone implementations. They are tested but NOT wired
 | **Bias** | test_bias_evaluation | Counterfactual pair analysis |
 | **Regression** | test_regression | Normal, edge, failure, injection cases |
 | **Persistence** | test_sqlite | SQLite adapter tests |
-| **Boundary** | test_streamlit_boundary | Streamlit integration boundary |
+| **Boundary** | (retired) | Streamlit boundary tests removed with Streamlit retirement |
 | **Isolated** | test_governance, test_hybrid_decision, test_ml_adaptation, test_production, test_real_estate_domain, test_specialist_models | Tests for isolated modules |
 | **Phase 4** | test_seismic_domain, test_logistics_pipeline, test_seismic_usgs | Real data integration tests |
 

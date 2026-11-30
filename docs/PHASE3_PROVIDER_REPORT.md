@@ -122,7 +122,7 @@ CASE validation remains active regardless of provider schema compliance.
 | `src/case_core/providers/groq.py` | GroqProvider implementation |
 | `tests/unit/test_groq_provider.py` | 26 mocked tests |
 | `tests/integration/test_groq_live.py` | 7 live tests |
-| `streamlit_app/views/provider_lab.py` | Updated with Groq support |
-| `streamlit_app/views/comparison.py` | Provider comparison view |
+| `frontend/` Reliability view | Next.js provider/reliability surface (Streamlit retired) |
+| `frontend/` comparison route | Next.js comparison BFF surface |
 | `docs/PHASE3_GROQ_DECISION.md` | Decision gate |
 | `docs/PHASE4_SPECIALIST_MODEL_PROPOSAL.md` | Phase 4 proposal |

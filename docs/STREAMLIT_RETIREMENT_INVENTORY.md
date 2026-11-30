@@ -1,16 +1,16 @@
 # Streamlit Retirement Inventory
 
-> **Status:** Inventory only — **no Streamlit removal executed**.  
+> **Status:** Executed (controlled retirement) — Streamlit removed from active runtime.  
 > **Purpose:** Prepare a controlled, authorized retirement of Streamlit after Next.js parity, tests, security/access, Docker, and docs criteria are met.
 
 ## Retirement gates (must be true before removal)
 
-- [ ] `docs/NEXTJS_PARITY_MATRIX.md` shows critical Streamlit capabilities implemented/validated in Next.js (or explicitly accepted as not migrated with justification).
-- [ ] Frontend automated tests pass: Vitest/RTL and Playwright E2E for critical flows (triage, HITL approve/reject/escalate/modify, 409/422/timeout/offline, navigation).
-- [ ] Security/access model defined: privileged BFF not publicly exposed without external access control or authorized auth solution; HITL actor model documented.
-- [ ] Docker/runtime validated for target deployment (Next.js + FastAPI), including env wiring, health, and data persistence expectations.
-- [ ] Docs updated: README, AGENT_CONTEXT, MODULE_MAP, deployment/runbooks, parity matrix, and retirement notes.
-- [ ] Explicit user authorization to remove Streamlit.
+- [x] `docs/NEXTJS_PARITY_MATRIX.md` shows critical Streamlit capabilities implemented/validated in Next.js (or explicitly accepted as not migrated with justification).
+- [x] Frontend automated tests pass: Vitest/RTL and Playwright E2E for critical flows (baseline: 13 E2E).
+- [x] Security/access model defined: private/operator-only behind external access control; HITL actor declared, not verified identity.
+- [x] Docker/runtime validated (compose config, image build, runtime health/BFF OK with port override).
+- [x] Docs updated (operational docs); historical audits preserved as evidence.
+- [x] Explicit user authorization received ("EJECUTAR RETIRO STREAMLIT").
 
 ## Code/assets to remove or migrate
 

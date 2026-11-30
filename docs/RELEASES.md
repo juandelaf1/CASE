@@ -23,7 +23,7 @@
 - 3 Providers (Mock, Ollama, Cloud)
 - SQLite persistence
 - FastAPI API (11 endpoints)
-- Streamlit UI (display only)
+- Next.js UI (primary) (display only)
 - HITL lifecycle (6 endpoints)
 - Security evaluation (31 tests, 10 scenarios)
 - Bias evaluation (23 tests)
@@ -70,7 +70,7 @@
 - Security evaluation
 - Bias evaluation
 - Evaluation framework
-- Streamlit UI
+- Next.js UI (primary)
 - 393 tests passing
 
 ### Commits
