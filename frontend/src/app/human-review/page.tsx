@@ -309,7 +309,7 @@ export default function HumanReviewPage() {
             <Card>
               <CardContent className="p-4 space-y-3 border border-warning/30 bg-warning-soft rounded-[10px]">
                 <div className="text-sm font-medium text-warning flex items-center gap-2"><ShieldAlert className="h-4 w-4" />{t.hitl.confirmModify}</div>
-                <p className="text-xs text-text-muted">Se enviará HITL modify al backend con actor declarado. Verifica los valores antes de confirmar.</p>
+                <p className="text-xs text-text-muted">Se enviará HITL modify al backend con tu identidad verificada. Verifica los valores antes de confirmar.</p>
                 <pre className="text-xs bg-[#111a27]/60 border border-border rounded-lg p-3 overflow-auto">{JSON.stringify(confirm.payload, null, 2)}</pre>
                 <div className="flex gap-2">
                   <Button onClick={() => mutate.mutate(confirm)} disabled={mutate.isPending}>{t.hitl.confirmModify}</Button>
