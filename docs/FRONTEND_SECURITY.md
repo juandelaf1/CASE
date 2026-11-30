@@ -6,6 +6,12 @@
 - Server credentials are read from server-only env vars: `CASE_API_BASE_URL`, `CASE_API_KEY`.
 - API keys must never be exposed as `NEXT_PUBLIC_*`, in browser bundles, localStorage, logs, or error payloads.
 
+## Accepted deployment model (current)
+
+- **Accepted for this migration stage:** private/operator-only deployment behind an external access-control layer (VPN, reverse proxy auth, SSO gateway, IP allowlist, or equivalent).
+- **Not accepted:** public internet exposure of the Next.js BFF without real CASE end-user authentication/authorization.
+- **HITL actor remains declared, not verified identity.**
+
 ## Current limitations
 - CASE does not currently provide end-user login/roles/identity in this frontend.
 - HITL `actor` is a declared value, not verified identity.

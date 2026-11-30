@@ -1024,7 +1024,7 @@ These demonstrate the architecture's extensibility. Wiring them requires explici
 
 ## Frontend (Next.js migration)
 
-A Next.js frontend is being migrated in `frontend/` as the future primary UI. Streamlit remains available until parity, security/deployment, Docker validation, and documentation criteria are met.
+A Next.js frontend in `frontend/` is the primary migration target and has baseline parity for critical CASE flows. Streamlit remains operational until controlled retirement is executed (see `docs/STREAMLIT_RETIREMENT_INVENTORY.md`).
 
 **Implemented (real backend data, no simulated capabilities):**
 - **Stack:** Next.js 16 (App Router), React, TypeScript, Tailwind v4, shadcn/ui base, Lucide, TanStack Query/Table, RHF, Zod, Recharts, Vitest/RTL, Playwright config.
